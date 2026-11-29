@@ -2,7 +2,7 @@
 type: topic-hub
 topic: markets
 children: [sp500, treasury-yields, federal-reserve-monetary-policy, earnings-season, oil-prices, berkshire-hathaway, alphabet, microsoft, ibm]
-last_updated: 2026-11-22
+last_updated: 2026-11-29
 ---
 
 # Markets Hub
@@ -30,6 +30,9 @@ This hub is the starting point for the vault's market, rates and holdings topics
 For the AI financing and valuation side of these same companies, see [[ai]], especially [[ai-bubble]] and [[ai-chips]].
 
 ## Weekly Updates
+
+### 2026-W48
+- Refreshed from: [[sp500]], [[treasury-yields]], [[federal-reserve-monetary-policy]], [[earnings-season]], [[oil-prices]], [[alphabet]], [[microsoft]], [[ibm]]
 
 ### 2026-W47
 - Hub created from child topics: [[sp500]], [[treasury-yields]], [[federal-reserve-monetary-policy]], [[earnings-season]], [[oil-prices]], [[berkshire-hathaway]], [[alphabet]], [[microsoft]], [[ibm]]
