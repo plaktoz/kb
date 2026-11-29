@@ -3,7 +3,7 @@ type: literature-note
 source_url: https://techcrunch.com/2026/08/31/apple-shares-shocking-evidence-against-former-employee-accused-of-stealing-company-data-for-openai/
 author: Amanda Silberling
 tags: [apple, openai, data-theft, intellectual-property]
-date_consumed: 2026-09-01
+date_consumed: 2026-11-29
 ---
 
 ## Summary
@@ -18,6 +18,7 @@ Apple filed what it calls "shocking evidence" in its lawsuit against [[OpenAI]],
 - **[[Trade Secret Theft]]** — the legal theory underpinning Apple's claims; Liu's post-employment use of Apple IP constitutes misappropriation
 - **[[Preliminary Injunction]]** — Apple's requested remedy: block OpenAI from any hardware work using Apple's technology
 - **[[Expedited Discovery]]** — Apple's secondary request, citing concerns that additional former employees may be implicated
+- **[[OpenAI Counterclaims]]** — OpenAI's 2026-11-27 California federal filing accusing Apple of trade secret theft and of discouraging hardware suppliers from working with OpenAI
 - **[[Authentication Bug]]** — a "rare, previously unknown" exploit Liu allegedly used to maintain Apple system access after his employment ended
 
 ## Key Takeaways
@@ -30,6 +31,15 @@ Apple filed what it calls "shocking evidence" in its lawsuit against [[OpenAI]],
 - **OpenAI's defense**: Liu accessed Apple files post-employment only to help former colleagues; Apple's poor offboarding is to blame.
 - **Apple's rebuttal**: Liu maintained access via a "rare, previously unknown authentication bug."
 - **Scale of overlap**: 400+ former Apple employees now work at OpenAI, raising systemic exposure risk.
+- **Countersuit (2026-11-27)**: OpenAI filed counterclaims accusing Apple of stealing its trade secrets.
+- **Rehire allegation**: OpenAI says Apple rehired a six-month OpenAI employee who accessed device and roadmap documents.
+- **Supplier interference**: OpenAI alleges Apple discouraged hardware suppliers from working on future OpenAI devices.
+- **Employee "trap" claim**: OpenAI says Apple's practices "trap" employees and monitor departing ones via personal devices.
+- **Apple's response**: Apple calls the counterclaims "a transparent attempt to distract" and denies suppressing competition.
+
+## Update: OpenAI Counterclaims (2026-11-27)
+
+Per Reuters via CNBC, OpenAI filed counterclaims in California federal court on 2026-11-27. It alleges Apple's employment practices were designed to "trap" employees and block work on competitors' technology, and that OpenAI's AI-enabled personal devices threaten to "outcompete Apple on what Apple views as its own turf." OpenAI says Apple rehired a former employee who spent six months at OpenAI and gained access to a new device and the hardware roadmap: "stealing those documents may have been his reason for joining OpenAI in the first place." It also says Apple encouraged work on personal devices and accounts, then kept accessing departed employees' personal accounts to "monitor and ensnare" them, and that 400 employees have left Apple for OpenAI. Apple's original suit (July) named OpenAI, Tang Tan (a 24-year Apple veteran and former VP of product design who helped launch io Products, acquired by OpenAI in 2025) and Liu; OpenAI and the employees deny the allegations and say Apple's case relied on unauthorized monitoring of Liu's personal messages.
 
 ## 🧠 First Principles & Mental Models
 

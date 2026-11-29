@@ -2,7 +2,7 @@
 type: topic-hub
 topic: ai
 children: [ai-agents, ai-safety, llm-security, ai-regulation, ai-literacy, ai-in-education, ai-workplace-adoption, ai-writing-with-llms, ai-infrastructure, ai-chips, ai-bubble, ai-startup-funding, anthropic, openai, open-weight-models, local-ai, agentic-rag]
-last_updated: 2026-11-22
+last_updated: 2026-11-29
 ---
 
 # AI Hub
@@ -36,6 +36,9 @@ The core question is how agents and models behave once they act in the world. [[
 For the market and macro side of these companies, see [[markets]].
 
 ## Weekly Updates
+
+### 2026-W48
+- Refreshed from: [[ai-agents]], [[ai-safety]], [[llm-security]], [[ai-in-education]], [[ai-workplace-adoption]], [[ai-infrastructure]], [[ai-chips]], [[ai-bubble]], [[ai-startup-funding]], [[anthropic]], [[openai]]
 
 ### 2026-W47
 - Hub created from child topics: [[ai-agents]], [[ai-safety]], [[llm-security]], [[ai-regulation]], [[ai-literacy]], [[ai-in-education]], [[ai-workplace-adoption]], [[ai-writing-with-llms]], [[ai-infrastructure]], [[ai-chips]], [[ai-bubble]], [[ai-startup-funding]], [[anthropic]], [[openai]], [[open-weight-models]], [[local-ai]], [[agentic-rag]]
