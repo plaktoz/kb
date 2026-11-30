@@ -6176,3 +6176,44 @@
 | 2026-11-29 | topics/time-management.md | compound |
 | 2026-11-29 | topics/treasury-yields.md | compound |
 | 2026-11-29 | weekly-update/2026-11/2026-W48-weekly.md | newsletter |
+| 2026-11-30 | 2026-11-30-news-aggregation.md | news-fetch |
+| 2026-11-30 | 2026-11-28-anthropic-denies-that-claude-is-trained-to-sabotage-work.md | scrape |
+| 2026-11-30 | https://www.inc.com/rachel-suleymanov/ai-expected-reduce-engineering-jobs-software-company-it-created-more/91438296 (Tavily extract returned only the first ~5 paragraphs, then cut off after the heading "Why experience matters" and "But there's also a caveat." The article's main point, the trait shared by all recent hires, is missing. This looks like a paywall or truncation, so I did not save a partial article.) | scrape-failed |
+| 2026-11-30 | 2026-11-28-apple-at-work-apple-quietly-fixes-the-rosetta-problem-it-created-in-golden-gate.md | scrape |
+| 2026-11-30 | 2026-11-29-new-orleans-schools-are-teaching-students-soft-career-skills-a-new-study-says-its-helping.md | scrape |
+| 2026-11-30 | https://www.nature.com/articles/s41598-026-81859-2 (Both the probe text and the single Tavily extract returned only the abstract plus page metadata (funding, rights, citation). The article body was not available, so nothing was saved.) | scrape-failed |
+| 2026-11-30 | 2026-11-30-university-of-indianapolis-wins-8-5m-for-ai-courses-and-new-center.md | scrape |
+| 2026-11-30 | 2026-11-27-volatile-stock-market-confronts-jobs-data-rate-view-as-next-tests.md | scrape |
+| 2026-11-30 | 2026-11-29-the-stock-market-just-did-something-for-only-the-second-time-this-century-and-history-is-clear-on-what-happens-next.md | scrape |
+| 2026-11-30 | 2026-11-29-rate-hike-bets-nvidia-testimony-and-other-key-things-to-watch-this-week.md | scrape |
+| 2026-11-30 | 2026-11-29-the-5-day-workweek-is-100-years-old-these-northeast-ohio-employers-say-its-time-to-rethink-it.md | scrape |
+| 2026-11-30 | 2026-11-29-ecb-survey-puts-weekly-workplace-ai-use-at-44-with-uneven-reported-benefits.md | scrape |
+| 2026-11-30 | 2026-11-27-ais-workplace-success-requires-a-cultural-reset.md | scrape |
+| 2026-11-30 | 2026-11-28-plant-based-planetary-health-diet-could-reduce-masld-risk.md | scrape |
+| 2026-11-30 | 2026-11-27-memory-loss-may-not-be-the-first-warning-sign-of-alzheimers.md | scrape |
+| 2026-11-30 | 2026-11-29-is-exercise-or-eating-healthy-more-important-for-longevity-huge-review-settles-the-debate.md | scrape |
+| 2026-11-30 | 2026-11-24-the-game-is-the-easy-part-measuring-military-strategic-judgment.md | scrape |
+| 2026-11-30 | 2026-11-29-anthropic-the-ai-model-moat-is-here.md | scrape |
+| 2026-11-30 | 2026-11-30-microsoft-365-code-red-outage-key-fixes-explained.md | scrape |
+| 2026-11-30 | 2026-11-23-the-catch-in-ibms-offer-to-relocate-its-us-based-immigrant-workers.md | scrape |
+| 2026-11-30 | 2026-11-29-ed-yardeni-sp-500-could-rise-85-by-end-of-2026-and-even-more-in-2027.md | scrape |
+| 2026-11-30 | 2026-11-30-news-aggregation.processed.md | archive |
+| 2026-11-30 | wiki/others/ibm-relocation-offer-visa-sponsorship-end-pay-cut-rest-of-world.md | ingest |
+| 2026-11-30 | wiki/strategy/ai-graded-wargames-measuring-strategic-judgment-hegseth-memo.md | ingest |
+| 2026-11-30 | wiki/productivity/ai-workplace-success-cultural-reset-glean-hinds.md | ingest |
+| 2026-11-30 | wiki/health/alzheimers-cognitive-flexibility-deficit-precedes-memory-loss-texas-am.md | ingest |
+| 2026-11-30 | wiki/finance/sliding-stocks-jobs-data-fed-hike-view-nvidia-testimony-reuters-nov27-2026.md (merged update) | ingest |
+| 2026-11-30 | wiki/technology/anthropic-denies-claude-trained-to-sabotage-work-techcrunch-nov28-2026.md | ingest |
+| 2026-11-30 | wiki/technology/apple-rosetta-removed-macos-27-upgrade-enterprise-fix.md | ingest |
+| 2026-11-30 | wiki/health/planetary-health-diet-2-masld-risk-uk-biobank.md | ingest |
+| 2026-11-30 | wiki/productivity/ecb-survey-44-percent-weekly-workplace-ai-use-uneven-benefits.md | ingest |
+| 2026-11-30 | wiki/health/physical-activity-outweighs-diet-all-cause-mortality-gaesser-review.md | ingest |
+| 2026-11-30 | wiki/technology/anthropic-ai-model-moat-distillation-crackdown-scale-uncoveralpha-nov29-2026.md | ingest |
+| 2026-11-30 | wiki/finance/week-ahead-rate-hike-bets-nvidia-huang-testimony-jobs-report-barchart-nov29-2026.md | ingest |
+| 2026-11-30 | wiki/finance/yardeni-sp500-7500-end-2026-9000-2027-no-recession-nov29-2026.md | ingest |
+| 2026-11-30 | wiki/finance/growth-stocks-cheaper-than-value-second-time-this-century-ai-selloff-motley-fool-nov29-2026.md | ingest |
+| 2026-11-30 | wiki/learning/university-of-indianapolis-8-5m-lilly-ai-courses-center-nov2026.md | ingest |
+| 2026-11-30 | wiki/learning/new-orleans-soft-skills-youthforcenola-mdrc-study.md | ingest |
+| 2026-11-30 | wiki/productivity/five-day-workweek-100-years-ford-newburgh-heights-advanced-rv.md | ingest |
+| 2026-11-30 | wiki/technology/microsoft-365-code-red-outage-gateway-failure-fog-of-war.md | ingest |
+| 2026-11-30 | daily-update/2026-11/2026-11-30.md | newsletter |

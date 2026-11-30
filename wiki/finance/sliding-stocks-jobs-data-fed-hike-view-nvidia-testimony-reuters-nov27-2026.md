@@ -3,7 +3,7 @@ type: literature-note
 source_url: https://www.investing.com/news/economy-news/sliding-stock-market-confronts-jobs-data-rate-view-as-next-tests-5053316
 author: Lewis Krauskopf
 tags: [stock-market, fed-rate-hike, jobs-report, nvidia]
-date_consumed: 2026-11-28
+date_consumed: 2026-11-30
 ---
 
 ## Summary
@@ -14,14 +14,14 @@ Volatile AI-related stocks leave investors anxious ahead of next week's [[Nonfar
 - [[Nonfarm Payrolls]]: November report expected at +90,000 jobs and 4.1% unemployment, after October's +165,000.
 - [[Nvidia]] and [[Jensen Huang]]: Reinstated as CEO; S&P Global placed the credit rating on CreditWatch Negative; Senate testimony due Thursday.
 - [[AI Capex]] and [[Circular Financing]]: Lingering doubts about AI buildout financing and data center returns.
-- [[VIX]]: Around 28 versus a long-term median of 17.6.
-- [[Stock Market Correction]]: S&P 500 down 8% and Nasdaq down more than 14% from October 6 highs.
+- [[VIX]]: Around 24 in the updated Reuters version (28 in the earlier one) versus a long-term median of 17.6; VIX futures sit in [[Backwardation]], signaling near-term unease.
+- [[Stock Market Correction]]: After Friday's post-Thanksgiving rebound in AI-linked shares, S&P 500 was down 7% and Nasdaq about 13% from October 6 highs (earlier version: 8% and 14%+).
 - [[Fear of Missing Out]]: Strategist expects stabilization could flip downside fear into FOMO.
 
 ## Key Takeaways
 - **Double-Edged Data**: Strong growth gives the Fed reason to hike; weakness may ease pressure.
-- **Drawdown**: S&P 500 down 8% and Nasdaq down 14%+ since October 6.
-- **Fear Gauge**: VIX near 28, well above its 17.6 median.
+- **Drawdown**: S&P 500 down 7% and Nasdaq about 13% since October 6, after Friday's bounce.
+- **Fear Gauge**: VIX near 24 (28 earlier), above its 17.6 median; futures in backwardation.
 - **Nvidia Overhang**: Huang's return reassured markets, but credit watch and testimony remain.
 - **Skeptical Investors**: Circular financing and AI capex returns were doubted before the Nvidia crisis.
 - **Earnings Catalysts**: Salesforce and Marvell results could sway the flagging AI trade.
@@ -41,7 +41,7 @@ Volatile AI-related stocks leave investors anxious ahead of next week's [[Nonfar
 **A**: The Fed is expected to hike, and higher rates pressure equity valuations. Weak data could give it room to be less hawkish, which would help stocks.
 
 **Q2**: What do the figures show about the recent market stress?
-**A**: Since October 6 highs the S&P 500 is down about 8% and the Nasdaq more than 14%, with the VIX near 28 against a long-term median of 17.6.
+**A**: Since October 6 highs the S&P 500 is down about 8% and the Nasdaq about 13% (updated figures after Friday's rebound), with the VIX near 24 against a long-term median of 17.6 and VIX futures in backwardation, signaling near-term unease.
 
 **Q3**: What would signal that the market is ready to turn, according to Keith Lerner?
 **A**: A bit of stabilization and back-and-forth trading, since portfolio managers don't like buying things that keep falling. That could shift fear of the downside to fear of missing out.
