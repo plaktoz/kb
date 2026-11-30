@@ -1,0 +1,61 @@
+---
+source_url: http://www.sciencedaily.com/releases/2026/11/261127203635.htm
+author: Sunitha Konatham
+date: 2026-11-27
+---
+
+# Memory loss may not be the first warning sign of Alzheimer’s
+
+Memory problems are among the most familiar signs of Alzheimer's disease. Forgetting the names of loved ones, missing scheduled appointments, and frequently losing everyday objects are all recognized as potential early indicators of the condition.
+
+However, new research from Texas A&M Health suggests that Alzheimer's may interfere with another important mental ability before memory begins to decline: the capacity to adapt to changing circumstances.
+
+In a recent study published in Nature Communications, researchers discovered that animal models of Alzheimer's disease experienced difficulties with cognitive flexibility months before measurable memory problems emerged. Cognitive flexibility allows the brain to learn new rules, modify behavior, and respond appropriately to unfamiliar or changing situations.
+
+"We found that this function was impaired before we could detect deficits in spatial memory," said neuroscientist Jun Wang, PhD, professor in the Texas A&M University Naresh K. Vashisht College of Medicine at Texas A&M Health.
+
+The discovery raises the possibility that significant changes in brain function may already be occurring by the time the characteristic memory problems of Alzheimer's become apparent. Evaluating executive function, which encompasses mental skills such as planning, decision-making, and adaptability, could offer valuable insights into the earliest stages of the disease.
+
+Alzheimer's May Impair Adaptability Before Memory
+
+To explore how Alzheimer's affects these mental abilities, the scientists studied a well-established animal model known as 5xFAD. These animals develop deposits of amyloid-beta, a protein that forms plaques characteristic of Alzheimer's disease in humans.
+
+The researchers assessed cognitive flexibility using an experimental technique called reversal learning. Animals were initially trained to perform a specific action in exchange for a reward. After they learned the association, the researchers changed the conditions so that a different action was required to receive the reward.
+
+Healthy animals rapidly adjusted their behavior. In contrast, the Alzheimer's models repeatedly performed the previously rewarded action, despite no longer receiving anything in return.
+
+Importantly, this difficulty adjusting to new rules emerged while the animals continued to perform normally on spatial memory tests. Spatial memory enables individuals to remember the locations of objects and navigate their environment.
+
+An Overactive Brain Circuit Offers New Clues
+
+Further investigation revealed unusually elevated activity in the medial prefrontal cortex, an area of the brain that helps regulate decisions, flexible behavior, and actions directed toward specific goals.
+
+The abnormal activity also involved a neural pathway linking the prefrontal cortex to the striatum. These interconnected brain regions play an important role in modifying behavior in response to changing circumstances.
+
+At the same time, the researchers observed a decline in the activity of specialized brain cells known as cholinergic interneurons. These cells help regulate learning and behavioral adaptation. The reduction in their activity was closely associated with the severity of the cognitive flexibility problems seen in the Alzheimer's models.
+
+These findings indicate that neural networks responsible for executive function and behavioral adaptability may become impaired before Alzheimer's produces detectable memory difficulties.
+
+Interrupting a Destructive Cycle in the Brain
+
+Previous research has established that highly active neurons produce greater amounts of amyloid-beta. However, amyloid-beta itself can increase neuronal excitability, potentially setting in motion a damaging feedback loop. As brain cells become increasingly active, more amyloid-beta accumulates, which in turn can further increase their activity.
+
+Wang describes this relationship as a "chicken-and-egg" problem.
+
+To determine whether disrupting this feedback loop could improve brain function, the researchers selectively reduced activity along the overactive neural pathway. Their technique acted as a temporary "dimmer switch" for specific neurons in the front of the brain that communicate with the striatum, a region essential for behavioral flexibility.
+
+The results were encouraging. Animals showed improved cognitive flexibility, more typical patterns of brain activity, and less amyloid-beta accumulation. These improvements continued even after the intervention ended, indicating that temporarily suppressing the excessive activity may have produced lasting changes in the affected brain circuits.
+
+A Potential New Approach to Early Alzheimer's Detection
+
+Because the experiments involved animal models, additional studies are necessary to establish whether similar changes occur in humans. Nevertheless, the results suggest new opportunities for investigating Alzheimer's and developing future treatments.
+
+Instead of concentrating primarily on memory impairment, researchers may benefit from examining subtle changes in executive function and cognitive flexibility as potential indicators of emerging Alzheimer's pathology.
+
+The study also raises the possibility that excessive neural activity actively contributes to disease progression rather than simply developing as a consequence of it. The improvements in behavioral flexibility and reductions in amyloid-beta accumulation following the intervention suggest that regulating activity within specific brain networks could potentially help slow the disease.
+
+Wang hopes that, if subsequent studies validate these discoveries, tests of cognitive flexibility could be incorporated into existing diagnostic assessments. Such measures might allow healthcare professionals to recognize Alzheimer's at an earlier stage, potentially years before more recognizable memory symptoms develop.
+
+"One thing that most people in the field agree on is that early diagnosis is extremely important," Wang said. "Alzheimer's disease is progressive. Neurons continue to degenerate over time. If we can identify the disease earlier, then treatment has a much better chance of helping."
+
+The research received funding from the National Institute on Alcohol Abuse and Alcoholism and the Texas A&M University Division of Research Targeted Proposal Teams (TPT) funding program.
