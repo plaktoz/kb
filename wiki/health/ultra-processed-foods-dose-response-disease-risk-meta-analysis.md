@@ -3,7 +3,7 @@ type: literature-note
 source_url: https://www.medicalnewstoday.com/articles/every-extra-100-grams-of-ultra-processed-foods-tied-to-greater-disease-risk
 author: Peter Morales-Brown
 tags: [ultra-processed-foods, nutrition, chronic-disease, meta-analysis]
-date_consumed: 2026-09-24
+date_consumed: 2026-12-02
 ---
 
 ## Summary
@@ -30,6 +30,10 @@ A meta-analysis of 51 prospective cohort studies (nearly 9 million participants)
 - **All-cause mortality**: 18% higher risk; +3% per extra 100 g/day
 - **Blood pressure**: +11% per extra 100 g/day
 - **Limitation**: all included studies relied on self-reported dietary data, risking recall bias; causation not established
+- **Per 10% of diet**: each extra 10% of intake from UPFs (by weight or energy) was associated with 16% higher metabolic syndrome and diabetes risk (BMJ Group release via ScienceDaily)
+- **Study scope**: 51 prospective cohorts, 8,819,894 adults; mean ages 23-77, follow-up 2-32 years, literature searched through April 2026; intake standardized to 50 g servings
+- **Blood pressure caveat**: the BMJ Group release lists the 11% blood pressure increase under high vs low consumption, not per 100 g/day
+- **Residual confounding**: heavy UPF consumers may share other lifestyle traits, and under-18s were excluded
 - **Policy gap**: only Colombia currently mandates national food labeling identifying ultra-processed products
 
 ## 🧠 First Principles & Mental Models
