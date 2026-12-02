@@ -3,7 +3,7 @@ type: literature-note
 source_url: https://www.theverge.com/tech/975677/google-deepmind-ai-demis-hassabis-shakeup
 author: Jay Peters; Lucas Ropek (TechCrunch)
 tags: [google-deepmind, ai-leadership, jeff-dean, discovery-loop]
-date_consumed: 2026-08-06
+date_consumed: 2026-12-03
 ---
 
 ## Summary
@@ -49,3 +49,15 @@ Primary-source detail from Sundar Pichai and Demis Hassabis's internal memos to 
 - Hassabis said AI's "number one application should be to improve human health," framing his deeper focus on [[Isomorphic Labs]] around curing diseases like cancer, and will operate out of new London "Platform 37" offices.
 - [[Koray Kavukcuoglu]] has been at DeepMind since its early days (13+ years) and started its deep learning team, having led breakthroughs including [[WaveNet]] and [[DQN]] — context not in the original Verge/TechCrunch coverage.
 - Both memos frame the reorganization as enabling GDM to "move fast" on upcoming model releases (including [[Gemini 4]]) while Hassabis shifts to advising on strategic AGI questions rather than day-to-day operations.
+
+## Update (FT via Investing.com, 2026-12-02)
+
+Follow-up on [[Discovery Loop]]'s financing (source: https://finance.yahoo.com/technology/ai/articles/former-google-chief-scientist-jeff-171439921.html):
+
+- [[Jeff Dean]] secured **$1.2 billion in seed funding** in an oversubscribed round, four months after launching the company with [[Sanjay Ghemawat]], [[Quoc Le]], and [[Oriol Vinyals]].
+- Radical Ventures founder Jordan Jacobs joins as a board member and Vinod Khosla as a board observer; Lightspeed, Kleiner Perkins, and Doerr Capital also invested.
+- Alphabet made a minor strategic investment and is the initial, non-exclusive compute partner.
+- Plan: deploy thousands of AI agents at once to run digital experiments in chip design, medicine, and materials discovery, using recursive self-improvement; [[Dario Amodei]] and other peers have raised safety concerns.
+- Dean says the 43-person team already runs experiments at a scale rivaling much larger organizations.
+- A person familiar with the matter called reports of a $50 billion valuation "wildly off."
+- It is a public benefit corporation like Anthropic and plans to open-source select innovations; the move extends a talent exodus that includes [[Mira Murati]], [[Ilya Sutskever]], and [[David Silver]].
