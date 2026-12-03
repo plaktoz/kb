@@ -1,0 +1,121 @@
+---
+source_url: https://www.healthline.com/health-news/blood-pressure-meds-lower-risk-cardiovascular-events
+author: David Mills
+date: 2026-12-02
+---
+
+# Blood Pressure Meds Significantly Lower Risk of Heart Attack, Stroke
+
+Lowering Blood Pressure Slashes Risk of Heart Events, Even in Healthy People
+
+Lowering blood pressure with medication may help reduce the risk of serious cardiovascular events in most people.
+
+A new analysis of 51 clinical trials indicates that the benefits apply to people with low risk of heart health issues as well as those at high risk.
+
+It’s important to maintain healthy blood pressure levels either through medication or lifestyle habits such as a balanced diet and regular exercise.
+
+Lowering blood pressure can reduce the risk of heart attack or stroke, whether a person is at high risk or low risk of these cardiovascular events, according to new research.
+
+Researchers who analyzed data from more than 50 clinical trials reported that a 5 mm Hg decrease in systolic blood pressure was associated with a 10% reduction in the 5-year risk of a major cardiovascular event, regardless of a person’s risk profile.
+
+The researchers from the University of Oxford in England said their meta-analysis is important because previous research hasn’t reached definitive conclusions about blood pressure treatment for people in low risk cardiovascular groups.
+
+“The benefits of blood-pressure lowering in lower-risk populations have remained uncertain, resulting in cautious and inconsistent risk-based treatment recommendations,” the research authors wrote.
+
+However, they added that their analysis indicated that “blood-pressure lowering was associated with a decreased risk of major cardiovascular events across the risk spectrum.”
+
+Their findings were published on November 25 in the New England Journal of Medicine.
+
+Daniel Jones, MD, a former president of the American Heart Association and the chair of the writing committee for the 2025 American Heart Association/American College of Cardiology Blood Pressure Management Guideline, wasn’t involved in the new analysis but said there is some significance to the findings.
+
+“This study affirms the importance of treating high blood pressure to reduce the risk of cardiovascular disease,” Jones told Healthline. “The finding that relative risk is reduced by blood pressure-lowering treatment the same at low cardiovascular risk as in those at high cardiovascular risk is important.”
+
+“It’s not likely these findings will result in immediate changes in blood pressure management recommendations,” he added. “But the study should encourage clinicians and patients to work harder at good blood pressure control.”
+
+Jennifer Wong, MD, a cardiologist and medical director of Non-Invasive Cardiology at MemorialCare Heart and Vascular Institute at Orange Coast Medical Center in California, also found the new research to be valuable. Wong wasn’t involved in the study.
+
+“It’s encouraging to see research that identifies additional ways to reduce the risk of heart attacks, heart failure, and stroke,” she told Healthline. “The findings support placing greater emphasis on blood pressure lowering, including lifestyle measures and medications when needed to improve cardiovascular outcomes.”
+
+## Lower blood pressure reduces heart health risks
+
+In their analysis, the researchers studied over 357,000 participants in 51 clinical trials.
+
+The subjects had an average age of 65, and 42% were female. The mean baseline blood pressure was 152/87.
+
+The median predicted 5-year risk of a major cardiovascular event was about 12%.
+
+Almost 170,000 participants were in intervention groups that received blood pressure treatments. Another 188,000 participants were in comparator groups that either received a placebo or standard care.
+
+The subjects were followed for an average of about 4 years.
+
+During that time, about 19,000 people in the intervention groups experienced a major cardiovascular event, while more than 24,000 people in the comparator groups experienced such an event.
+
+The researchers noted that the cardiovascular event rate was about 11% in the intervention groups compared to 13% in the comparator groups.
+
+They also reported decreased cardiovascular risk in both lower- and higher-risk participants receiving blood pressure treatments.
+
+The authors concluded that even a 5 mm Hg drop in systolic blood pressure can reduce overall cardiovascular risk.
+
+Systolic blood pressure is the top number of a blood pressure reading. It measures the force that blood exerts against the arterial walls as the heart pumps.
+
+Pritha Gupta, MD, a cardiologist with UCLA Health, wasn’t involved in the research but said the analysis provides some valuable guidance.
+
+“I think it should inform the conversation about when to start medication. I’d still base that decision on a patient’s average blood pressure, overall cardiovascular risk, and preferences,” Gupta told Healthline. “For someone at low risk, the smaller five-year benefit makes it especially important to discuss potential side effects, including low blood pressure and kidney problems.”
+
+## Risks of high blood pressure
+
+The Centers for Disease Control and Prevention (CDC) estimates that nearly half of adults in the United States (almost 120 million people) have high blood pressure.
+
+High blood pressure, also called hypertension, occurs when the force of blood pushing through blood vessels is consistently too high.
+
+The condition may be caused by narrowed arteries that increase resistance to blood flow from the heart. Other factors, such as age, genetics, and lifestyle choices, play a role in the development of high blood pressure.
+
+High blood pressure can develop over several years, many times without any initial symptoms. Symptoms that can occur in severe hypertension include:
+
+- headaches
+- nausea or vomiting
+- difficulty breathing
+- chest pain
+
+If undiagnosed or untreated, high blood pressure can lead to serious afflictions. Those complications can include:
+
+- stroke
+- heart attack
+- heart failure
+- arrhythmia
+
+Hypertension can be diagnosed with a simple blood pressure reading that can be taken at most medical offices.
+
+The 2025 blood pressure guideline created by the American Heart Association (AHA) and the American College of Cardiology (ACC) reaffirmed the blood pressure measurement of 130/80 mm HG (millimeters of mercury) as the cutoff for hypertension.
+
+The guideline also recommends earlier intervention for people with high blood pressure. There’s also a sharper focus on blood pressure management during pregnancy and on screening for primary aldosteronism, a condition in which the adrenal glands produce too much aldosterone, which raises the risk of high blood pressure.
+
+## How to maintain healthy blood pressure
+
+High blood pressure can be treated with medications, lifestyle changes, or a combination of both.
+
+Classes of medications for hypertension include:
+
+- ACE inhibitors
+- aldosterone receptor antagonists
+- angiotensin II receptor blockers
+- beta-blockers
+- diuretics
+- calcium channel blockers
+- alpha-blockers
+- alpha-2 receptor agonists
+- vasodilators
+- direct renin inhibitors
+- peripheral adrenergic inhibitors
+
+Jones said people can also achieve lower blood pressure with little or no medications by adopting a healthy lifestyle.
+
+He said a key is maintaining a healthy weight, which can be achieved with a balanced diet that includes fresh fruits and vegetables, nuts, and low fat dairy products. He added that people should also limit their sodium and alcohol intake. He noted that regular exercise is also important.
+
+“Lifestyle efforts to manage blood pressure can make a big difference,” Jones said. “In some patients, blood pressure can be controlled without medications with a good lifestyle. And in some patients, the effort can reduce the number of medications needed to control blood pressure.”
+
+Gupta said she advises her patients to ease into any changes in their lifestyle routine.
+
+“I tell patients to start with changes they can sustain,” she said. “Take a brisk walk most days, build meals around vegetables, fruit, beans and whole grains, and cut back on sodium from packaged and restaurant foods. Reducing or stopping alcohol intake and working toward a healthy weight, if needed, can also help.”
+
+“If your readings are consistently high, track them with a validated upper-arm cuff and share the average with your clinician so you can decide whether lifestyle changes alone are enough,” Gupta added.
