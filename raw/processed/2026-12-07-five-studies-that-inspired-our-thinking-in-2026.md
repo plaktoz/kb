@@ -1,0 +1,86 @@
+---
+source_url: https://overdeck.org/blog/five-studies-that-inspired-our-thinking-in-2026
+author: Overdeck Family Foundation
+date: 2026-12-07
+---
+
+# Five Studies That Inspired Our Thinking in 2026
+
+Education research often starts with a simple question: Does this tool or approach improve teaching and learning? The studies that improved our thinking this year went a step further. They explored which students benefit, what it takes to achieve learning gains in practice, and at what cost.
+
+These questions are foundational to how we think about evidence at Overdeck Family Foundation. Our goal is to fund research that yields actionable insights for program developers, practitioners, and policymakers. We’re also committed to using what we learn from these studies to inform our strategies, shape our investments, and help grantees strengthen their programs.
+
+Each year, we reflect on the education research that has inspired our thinking (see posts from 2024 and 2025). While we could easily name 100 studies published this year that we found insightful, we narrowed our list to five that offered particularly valuable new lessons, challenged our assumptions, or raised important questions for our work as we head into the new year. The five studies use a range of methods, including randomized controlled trials, quasi-experimental designs, and mixed-methods evaluation, recognizing that answering “how” and “for whom” requires more than one kind of evidence.
+
+Here are five insights from these studies that we’re carrying into 2027:
+
+## 1. Understanding how AI supports learning matters as much as knowing whether it works.
+
+The use and impact of artificial intelligence (AI) in education was one of the most debated topics in 2026. These conversations have often treated AI as a duality that is either good or bad for learning. Meanwhile, young people are using AI regardless. Nearly nine in 10 kids ages nine to 17 used AI this year, often for homework help. To better understand both the risks and opportunities this poses, we need to ask more nuanced questions about which uses of AI support students’ thinking and which undermine it.
+
+A common concern is that AI tools simply give students the answers when asked. In contrast, effective tutors know when to offer more support or challenge a student to think harder. A study released this year from TutorMoments used a replay-based evaluation approach built on data from human-to-human tutoring sessions to provide more precise insights into AI models’ instructional decisions. Drawing on transcripts from 462 math tutoring sessions, the researchers first had 27 experienced teachers identify key moments when a tutor needed to carefully decide their next instructional move. For example, a key moment might be when a student responds incorrectly to a question. In instances like these, a tutor must decide to pose a follow-up question, explain the concept in a new way, or give the answer. Teachers identified over 1,500 unique key moments in the transcripts. The researchers then put leading AI models from Anthropic, Google, and OpenAI to the test by seeing how they’d resume conversations after these key moments.
+
+The researchers found considerable variation in how often models provided appropriate scaffolding, challenged students’ thinking, and avoided giving too much support. When given explicit guidance on pedagogical strategies, models were more likely to provide appropriate scaffolding (71-90 percent of the time compared to 18-73 percent without guidance), underscoring the importance of designing AI tools for learning. Although the study does not yet draw the connection to student outcomes, it models a rigorous approach to understanding the specific moments when AI might support or undermine learning. It also demonstrates the value in building transparent and adaptable analytic infrastructure that can keep pace with rapidly advancing technology. The project website includes prompts and code for replicating its approach, as well as findings for models released since the paper’s publication.
+
+In 2026, we funded several research initiatives similarly aimed at moving the field beyond asking whether AI works to understanding the features, conditions, and contexts in which AI-enabled tools improve instruction and support students’ academic achievement and future readiness skills:
+
+Boston University’s Evidence-Based AI in Learning Industry Collaborative is building shared infrastructure for rapid, independent evaluation of AI-enabled K-12 tools and features;
+
+Brookings’ Center for Universal Education is leading a national research initiative examining how AI affects student learning, agency, engagement, and relational trust through a network of partner studies;
+
+Research Partnership for Professional Learning is supporting seven studies on how AI can influence the effectiveness of professional learning for educators; and
+
+Stanford University’s SCALE Initiative is conducting a series of studies to understand when and for whom AI tutoring improves achievement, and which features and supports strengthen engagement.
+
+We look forward to learning from these initiatives in 2027 as they help us unpack the implications of AI for learning across a wide range of tools, learners, contexts, and outcomes.
+
+## 2. Students are valuable partners in one another’s learning.
+
+We all know that connection matters for success in school and beyond. Students who feel that peers and adults at school care about them are more likely to attend school regularly and earn higher grades. Yet, many students struggle to form foundational connections. Nearly one in five parents of children ages six to 12 report that their child has no or not enough friends. Peer-to-peer learning, in which students teach and learn from one another, offers a way to potentially build academic skills while also giving students opportunities to build meaningful connections and take ownership of their own learning.
+
+Findings from a large randomized controlled trial conducted across 114 schools in England offer some of the most rigorous evidence to date on the long-standing Peer Assisted Learning Strategies (PALS) approach. In schools randomly assigned to the program, students took turns as reader and coach during short, structured literacy activities focused on building reading fluency, comprehension, and motivation. Researchers found that PALS improved reading skills but, interestingly, had no detectable effect on students’ reading confidence or motivation—hypothesized mechanisms through which peer learning might improve reading growth.
+
+The finding that peer learning can strengthen core academic skills without impacts on reading confidence and motivation raises deeper questions central to our Future Readiness focus area, which is dedicated to fostering cognition, connection, and agency. A potential strength of peer learning is its dual impact on both academic and non-academic skills. The researchers in this study took an important step by measuring both, but it isn’t yet clear whether the null results reflect the approach itself or the limits of existing future readiness measures largely dominated by survey-based, self-report measures.
+
+Building on our initial investment in ETS’ Skills for the Future work, we’re interested in considering novel ways to measure future readiness skills in action, drawing on students’ work samples and interactions during learning activities, and incorporating these measures into studies of programs designed to develop them. We’re also continuing to invest in organizations like OKO Labs and PeerTeach that are building innovative peer-to-peer models explicitly designed to improve academic skills alongside connection and agency.
+
+## 3. Edtech and tutoring programs have a higher chance of success when responsibility for implementation is shared between providers and districts.
+
+Schools across the U.S. spend billions of dollars a year on contracted or purchased services, a category that includes edtech tools and tutoring programs with the potential to strengthen core instruction and personalize learning. Yet too often, these investments don’t translate into meaningful learning for students. Even tools with strong evidence of impact tend to see low use in practice. In one study of a popular math program, fewer than five percent of students used it as recommended, and other programs have shown similarly low use—a pattern Laurence Holt calls “The 5 Percent Problem.”
+
+A potential solution to improve uptake is outcomes-based contracting, an approach that ties a portion of payments for tools and services to the outcomes they produce. Typically, districts only pay providers for inputs, such as a number of software licenses or tutoring sessions. Under an outcomes-based contract, a portion of the payment is contingent on whether targeted students meet agreed-upon goals related to dosage and outcomes. This approach creates shared accountability for implementation, with both providers and districts committing to practices such as having dedicated staff to support roll-out or regularly reviewing program and student data. A new WestEd report, conducted in partnership with our grantee, The Center for Outcomes Based Contracting, offers initial evidence that outcomes-based contracts can strengthen the implementation of evidence-backed solutions and, in turn, improve student outcomes.
+
+The WestEd study used a mixed-methods approach to understand the implementation and impact of edtech and tutoring programs delivered under outcomes-based contracts in eight districts across four states. The researchers analyzed student participation and achievement data and conducted interviews and observations to identify factors associated with strong implementation. For some programs, researchers were able to use eligibility criteria specified in the contract, such as a cutoff score on a prior math test to qualify for math tutoring, to estimate the impact of programs by comparing outcomes for students who narrowly qualified with those who narrowly missed qualifying. Three out of four of these quasi-experimental comparisons yielded positive impacts on student outcomes. In one district, qualifying students attended an average of 61 percent of scheduled math tutoring sessions, and socioeconomically disadvantaged students eligible for tutoring scored 0.39 standard deviations (SD) higher on end-of-year math assessments than their peers who just missed the eligibility cutoff.
+
+These early findings highlight the potential for outcomes-based contracting to address persistent implementation challenges. The report also provides practical insights into how districts and providers can successfully work together under outcomes-based contracts to strengthen implementation, including through regular communication and data use. In 2027, we’re eager to learn how to help districts identify evidence-based edtech tools for outcomes-based contracts and learn how to design contracts to strengthen implementation aligned with districts’ limited bandwidth and shrinking budgets. We’re also interested in understanding the impact of outcomes-based contracts executed at a state level.
+
+
+## 4. Team-based staffing models can improve teacher outcomes and student learning.
+
+Teachers play an invaluable role in student achievement, but high rates of turnover and burnout make it hard to keep strong teachers in the classroom. Each year, about one in seven public school teachers leaves their school, which can greatly disrupt student learning. One approach to make the teaching role more sustainable is through strategic staffing models. Unlike the traditional one-teacher, one-classroom model, these alternative approaches typically organize educators into teams with shared responsibility for student learning and with roles differentiated by educators’ skills.
+
+An Overdeck Family Foundation-funded study released this year, led by Mary Laski, Calen Clifton, and Dan Goldhaber, offers new evidence on the impact of team-based teaching models for both educators and students. The study evaluates Arizona State University’s Next Education Workforce model, in which teams of two to six educators, including teachers, paraeducators, and other school staff, share responsibility for a roster of students. The model is designed to reduce the isolation and burden of a self-contained classroom for teachers and improve their ability to meet students’ individual learning needs.
+
+Leveraging the staggered rollout of the Next Education Workforce model in one large Arizona district, the authors used a difference-in-differences approach and found that teamed teachers were seven percentage points less likely to leave their schools and had stronger evaluation ratings than non-teamed teachers. Although the model had no average effect on student achievement overall across the district, the authors found important differences across grade levels. Specifically, middle school students in teamed grades scored about 0.08 SD higher on state standardized math tests.
+
+Questions remain about why teaming improved middle school math but not achievement in other grades or subjects, pointing to the need to understand how teaming shifts learning experiences and which features of teaming designs matter most for student achievement. A follow-up study, funded by our foundation, is currently underway in the same district to examine whether impacts on teaching and learning grow or spread to other grades and subjects as the model matures and becomes more ingrained in everyday practice.
+
+In 2027, we look forward to building more evidence across other strategic staffing models and contexts to identify which model features and conditions contribute to stronger outcomes and, ultimately, inform policies and practices that strengthen the teaching profession.
+
+## 5. Technology can support the caregiver interactions that drive early development, at a fraction of the cost of more intensive approaches.
+
+Our School Readiness focus area is grounded in an understanding that children’s earliest interactions with the adults in their lives drive their development. Many existing approaches to strengthening interactions, like home visiting and caregiver coaching, have been found to be effective, but often rely on in-person supports that are costly and challenging to scale.
+
+A multi-arm cluster-randomized controlled study conducted with more than 2,400 families in Peru challenged the assumption that meaningful gains in child outcomes require in-person support at that level of intensity. Caregivers in this study were randomly assigned within communities to a parenting chatbot that uses AI to recommend expert-developed activities that they could do with their children; to home visits every two weeks from trained community workers; or to no additional support. Both interventions improved children’s development (0.17 SD for home visiting and 0.11 SD for the chatbot), though they impacted different aspects of parenting, with home visiting improving caregiver-reported stimulation (0.29 SD) and the chatbot increasing caregiver-reported parenting beliefs (0.09 SD).
+
+This study’s design is a model for advancing our knowledge on light-touch interventions. By testing the new approach (the chatbot) against both a control group and an established standard (home visiting), researchers could compare the new approach to a proven alternative. An integrated cost analysis strengthens the implications of their results. The chatbot achieved only somewhat smaller improvements in child development at one-fifteenth the cost of home visiting.
+
+These findings do not mean that intensive approaches are unnecessary. In this study, some of the most vulnerable families confronted barriers in enrolling in the digital program, despite receiving in-person onboarding. Instead, the findings suggest that when resources are scarce, light-touch tools can reach more families, while intensive support can be preserved for those who need it most.
+
+Looking ahead to 2027, this work reinforces our focus on technology that strengthens, rather than replaces, the interactions between children and their caregivers. More research is needed to understand whether light-touch approaches like this work in the U.S. context, which we’re exploring through investments such as the University of Chicago’s study of Chat2Learn, a text messaging program that provides parents with tips on how to have developmentally supportive conversations with young children.
+
+## Looking Ahead to 2027
+
+These studies deepened our understanding of issues central to our work. They also reflect the range of methods needed to understand how and for whom educational interventions are most effective. In the next year, we are eager to continue learning from research that moves beyond simple yes-no questions to a more precise analysis that can inform program design and policy decisions. We’re particularly excited to learn from studies testing promising interventions at scale, as they can shed light on the conditions that enable evidence-based solutions to hold up across different contexts.
+
+To stay up to date on our latest research grants and findings, explore our Research Repository and subscribe to our newsletter.
