@@ -12,4 +12,5 @@ also covers its subdomains.
 | hbr.org | auto | 2 consecutive failed scrapes, last 2026-11-08 | 2026-10-20 |
 | inc.com | auto | 2 consecutive failed scrapes, last 2026-11-30 | 2026-11-06 |
 | marketwatch.com | auto | 2 consecutive failed scrapes, last 2026-11-15 | 2026-09-30 |
+| medicalxpress.com | auto | 2 consecutive failed scrapes, last 2026-12-16 | 2026-12-15 |
 | reuters.com | manual | blocks scraping | - |
