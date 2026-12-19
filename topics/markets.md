@@ -2,7 +2,7 @@
 type: topic-hub
 topic: markets
 children: [sp500, treasury-yields, federal-reserve-monetary-policy, earnings-season, oil-prices, berkshire-hathaway, alphabet, microsoft, ibm]
-last_updated: 2026-11-29
+last_updated: 2026-12-20
 ---
 
 # Markets Hub
@@ -11,7 +11,7 @@ This hub is the starting point for the vault's market, rates and holdings topics
 
 ## The market and its rate backdrop
 
-[[sp500]] tracks how the index is built and moved: who drives returns, how many stocks take part, and what mechanical flows shape the tape. [[treasury-yields]] and [[federal-reserve-monetary-policy]] supply the rate backdrop: the 2026 bond selloff, the return to Fed hikes, and a December hike that became the base case. [[earnings-season]] and [[oil-prices]] cover two other inputs that move the same prices.
+[[sp500]] tracks how the index is built and moved: who drives returns, how many stocks take part, and what mechanical flows shape the tape. [[treasury-yields]] and [[federal-reserve-monetary-policy]] supply the rate backdrop: the 2026 bond selloff, the return to Fed hikes, and a December hike that became the base case, with the yield curve flatter and 2027 targets cut afterward. [[earnings-season]] and [[oil-prices]] cover two other inputs that move the same prices. [[sp500]] now includes a violent December rebound after a fourth monthly decline, and [[earnings-season]] adds Oracle and Micron as AI bellwethers.
 
 ## Holdings and single-company topics
 
@@ -30,6 +30,9 @@ This hub is the starting point for the vault's market, rates and holdings topics
 For the AI financing and valuation side of these same companies, see [[ai]], especially [[ai-bubble]] and [[ai-chips]].
 
 ## Weekly Updates
+
+### 2026-W51
+- Refreshed from: [[sp500]], [[treasury-yields]], [[federal-reserve-monetary-policy]], [[earnings-season]], [[oil-prices]], [[alphabet]], [[microsoft]], [[ibm]]
 
 ### 2026-W48
 - Refreshed from: [[sp500]], [[treasury-yields]], [[federal-reserve-monetary-policy]], [[earnings-season]], [[oil-prices]], [[alphabet]], [[microsoft]], [[ibm]]
