@@ -1,8 +1,9 @@
 ---
 type: topic-file
 topic: mental-models
-sources: [mental-model-anchoring, mental-model-redundancy, activation-energy-mental-model, first-principles-thinking, second-order-thinking-farnam-street, map-is-not-the-territory, circle-of-competence, inversion-avoiding-stupidity, compounding-knowledge, chestertons-fence-a-lesson-in-thinking, second-order-thinking-is-the-new-systems-thinking, chestertons-fence-understand-before-removing, marketing-first-principles-durable-advantage, shane-parrish-mental-models-decision-making-interview, mental-model-game-theory, decide-framework-decision-making-template, mental-models-9-lenses-strategic-leaders-c3-cycle, systems-thinking-twenty-tools-complete-course, vasa-effect-subtract-bias, everywhere-millionaire-illusion-base-rate-neglect, jevons-paradox-dark-side-ai-labor-market]
-last_updated: 2026-10-03
+sources: [mental-model-anchoring, mental-model-redundancy, activation-energy-mental-model, first-principles-thinking, second-order-thinking-farnam-street, map-is-not-the-territory, circle-of-competence, inversion-avoiding-stupidity, compounding-knowledge, chestertons-fence-a-lesson-in-thinking, second-order-thinking-is-the-new-systems-thinking, chestertons-fence-understand-before-removing, marketing-first-principles-durable-advantage, shane-parrish-mental-models-decision-making-interview, mental-model-game-theory, decide-framework-decision-making-template, mental-models-9-lenses-strategic-leaders-c3-cycle, systems-thinking-twenty-tools-complete-course, vasa-effect-subtract-bias, everywhere-millionaire-illusion-base-rate-neglect, jevons-paradox-dark-side-ai-labor-market, mental-models-check-your-own-model-decision-stages, first-time-ceos-mental-models-principled-consulting-ceoworld-dec16-2026]
+last_updated: 2026-12-20
+last_rewritten: 2026-12-20
 ---
 
 # Mental Models
@@ -57,6 +58,12 @@ Redundancy and activation energy tackle the question of where to apply force fro
 
 The DECIDE framework opens with a reversibility test: irreversible "one-way door" choices earn a heavyweight sequence of defining the problem, fixing criteria before generating options (including doing nothing), naming one accountable decider via RAPID and documenting the reasoning, while reversible "two-way door" choices should move faster [[decide-framework-decision-making-template]]. The written record also enforces commitment, because dissenters who never explicitly "disagree and commit" tend to resurface later as half-hearted execution. Parrish's decision journal extends documentation to learning by recording the variables and expected range of outcomes before committing, so the reasoning, not just the result, can later be checked against what happened [[shane-parrish-mental-models-decision-making-interview]].
 
+## Checking Your Own Model First
+
+A second reading of the map-and-territory idea turns it inward: most decisions run on a mental model the decider has never examined, so named models work best as outside checks on that picture rather than replacements for it. The decision-stage guide suggests a three-step check (name your model, pick a named model suited to the stage, find the gap) and sorts models by stage, with circle of competence, systems thinking and first principles before gathering information, base rates and inversion when weighing evidence, margin of safety and second-order thinking when forecasting, and opportunity cost when committing ([[mental-models-check-your-own-model-decision-stages]]). It also names the misuses that make a toolbox backfire: reusing one model for everything, naming a model in place of applying it so that discussion ends without checking the numbers, relying on outdated models, and letting a decision decay because nobody rechecks it. The warning against defaulting to one lens echoes the diagnosis in [[mental-models-9-lenses-strategic-leaders-c3-cycle]], and the stage ordering parallels the sequencing in [[decide-framework-decision-making-template]].
+
+Mental models also surface as a leadership-development argument. A promotional profile of Principled Consulting Services cites Spencer Stuart data that 140 of 168 new S&P 1500 CEOs in 2025 were first-timers, most of them promoted internally without enterprise CEO experience, and argues that development should change the models behind strategic decisions made on thin data rather than polish style, proposing that boards judge programs by changed decisions ([[first-time-ceos-mental-models-principled-consulting-ceoworld-dec16-2026]]). The note reads as marketing for the firm, so treat the causal claim as an assertion rather than evidence.
+
 ## Running Models as a System: The C³ Cycle
 
 [[mental-models-9-lenses-strategic-leaders-c3-cycle]] diagnoses stalled high performers as having a leverage problem rather than an effort problem: they default to one lens (momentum, intuition or industry convention) for every decision. It packages nine models into the Clarity phase of its Clarity–Command–Compound cycle, each with a three-minute protocol to run before deciding, and pairs them by bottleneck: inversion with margin of safety for scaling risk, Pareto with opportunity cost for strategic influence, and second-order with probabilistic thinking for execution under uncertainty. The pairing logic echoes the toolbox framing of [[shane-parrish-mental-models-decision-making-interview]] and the Impact/Time matrix in [[first-principles-thinking]], which both insist on choosing a model deliberately rather than by habit. The guide also includes Hanlon's Razor, which means blaming poor systems or miscommunication before malice and helps prevent cycles of retaliation.
@@ -81,3 +88,6 @@ The DECIDE framework opens with a reversibility test: irreversible "one-way door
 
 ### 2026-W40
 - Added: [[everywhere-millionaire-illusion-base-rate-neglect]], [[jevons-paradox-dark-side-ai-labor-market]]
+
+### 2026-W51
+- Added: [[mental-models-check-your-own-model-decision-stages]], [[first-time-ceos-mental-models-principled-consulting-ceoworld-dec16-2026]]
