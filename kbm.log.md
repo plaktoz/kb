@@ -6765,3 +6765,44 @@
 | 2026-12-22 | wiki/productivity/ey-work-reimagined-2026-58-percent-checking-ai-agents-harder.md | ingest |
 | 2026-12-22 | wiki/finance/fed-dec-2026-hike-dot-plot-2027-hikes-supply-inflation-mistake-berkshire-edge.md | ingest |
 | 2026-12-22 | daily-update/2026-12/2026-12-22.md | newsletter |
+| 2026-12-23 | 2026-12-23-news-aggregation.md | news-fetch |
+| 2026-12-23 | 2026-12-21-earendil-raises-25-million-seed-round-and-releases-pi-roam-for-shared-ai-agents.md | scrape |
+| 2026-12-23 | 2026-12-21-who-pays-for-ai-cybersecurity-satya-nadellas-essay-opens-a-tricky-debate.md | scrape |
+| 2026-12-23 | 2026-12-21-dont-look-at-us-schools-are-grappling-with-ai-policies-nobody-has-it-figured-out.md | scrape |
+| 2026-12-23 | 2026-12-17-google-it-study-shows-search-engines-support-independent-learning-better-than-chatbots.md | scrape |
+| 2026-12-23 | https://phys.org/news/2026-12-student-survey-ai-epidemiology.html (Direct probe blocked (HTTP 403, challenge page); tavily_extract returned no content.) | scrape-failed |
+| 2026-12-23 | 2026-12-22-wall-street-falls-as-chip-stocks-slide-on-china-export-concerns.md | scrape |
+| 2026-12-23 | 2026-12-21-gold-price-fed-rate-hike-bets-test-3600-ahead-of-pce.md | scrape |
+| 2026-12-23 | 2026-12-22-stock-market-today-dec-22-anthropic-falls-amid-tighter-ai-chip-export-limits.md | scrape |
+| 2026-12-23 | 2026-12-23-why-everything-takes-longer-than-you-planned-and-how-to-build-a-day-that-expects-it.md | scrape |
+| 2026-12-23 | 2026-12-16-how-managers-and-leaders-can-end-the-year-well-and-prepare-for-2027.md | scrape |
+| 2026-12-23 | 2026-12-21-time-management-strategies-that-work-at-the-office.md | scrape |
+| 2026-12-23 | 2026-12-18-eating-less-sugar-early-in-life-may-protect-your-mental-health-for-decades.md | scrape |
+| 2026-12-23 | 2026-12-21-new-weight-loss-injection-combines-two-hormones-to-help-people-lose-20-of-body-weight.md | scrape |
+| 2026-12-23 | 2026-12-21-newly-published-prenuvo-research-finds-most-cancers-detected-by-whole-body-mri-have-no-standard-screening-test.md | scrape |
+| 2026-12-23 | 2026-12-23-the-execution-imperative-six-supply-chain-shifts-for-2027.md | scrape |
+| 2026-12-23 | 2026-12-21-95-of-ceos-expect-ai-transformation-teneo-survey.md | scrape |
+| 2026-12-23 | 2026-12-21-why-is-google-stock-rising-in-premarket-trading-today-december-21.md | scrape |
+| 2026-12-23 | 2026-12-21-microsoft-ceo-warns-ai-could-impose-a-permanent-tax-on-businesses-defending-against-cyberattacks.md | scrape |
+| 2026-12-23 | 2026-12-21-why-is-the-stock-market-up-today-21-december-2026.md | scrape |
+| 2026-12-23 | https://arc.net/farewell (dead: http 404) | scrape-failed |
+| 2026-12-23 | 2026-12-23-news-aggregation.processed.md | archive |
+| 2026-12-23 | wiki/productivity/end-year-well-prepare-2027-manager-checklist-salford.md | ingest |
+| 2026-12-23 | wiki/learning/search-engines-beat-chatbots-independent-learning-georgia-tech-microsoft.md | ingest |
+| 2026-12-23 | wiki/health/sugar-restriction-infancy-dementia-alzheimers-risk.md (merged update) | ingest |
+| 2026-12-23 | wiki/strategy/teneo-vision-2027-ceo-survey-95-percent-expect-ai-transformation.md | ingest |
+| 2026-12-23 | wiki/learning/schools-grappling-ai-policies-patchwork-bans-hechinger-dec2026.md | ingest |
+| 2026-12-23 | wiki/technology/earendil-25m-seed-pi-roam-open-source-shared-ai-agents.md | ingest |
+| 2026-12-23 | wiki/finance/gold-tests-3600-fed-hike-bets-dollar-21-month-high-pce-kvb-dec21-2026.md | ingest |
+| 2026-12-23 | wiki/technology/nadella-ai-cyber-defense-permanent-tax-three-steps-cnbc-dec21-2026.md | ingest |
+| 2026-12-23 | wiki/health/cagrisema-glemway-fda-approval-semaglutide-amylin-weight-loss.md | ingest |
+| 2026-12-23 | wiki/health/prenuvo-polaris-whole-body-mri-cancers-no-standard-screening.md | ingest |
+| 2026-12-23 | wiki/productivity/pryor-seven-office-time-management-strategies-weekly-planning.md | ingest |
+| 2026-12-23 | wiki/technology/nadella-cyber-tax-essay-microsoft-security-business-critique-hindustan-times.md | ingest |
+| 2026-12-23 | wiki/finance/alphabet-googl-up-4-premarket-gemini-helium-nasdaq-100-reshuffle-tipranks-dec21-2026.md | ingest |
+| 2026-12-23 | wiki/finance/stock-futures-higher-nasdaq-100-reconstitution-anthropic-asia-rally-admiral-markets-dec21-2026.md | ingest |
+| 2026-12-23 | wiki/finance/anthropic-falls-7-percent-ai-chip-export-limits-lockup-nasdaq-dec22-2026.md | ingest |
+| 2026-12-23 | wiki/finance/wall-street-falls-chip-stocks-slide-house-export-control-bill-journal-record-dec22-2026.md | ingest |
+| 2026-12-23 | wiki/strategy/execution-imperative-six-supply-chain-shifts-2027-maine-pointe.md | ingest |
+| 2026-12-23 | wiki/productivity/why-everything-takes-longer-build-day-that-expects-it-sunsama.md | ingest |
+| 2026-12-23 | daily-update/2026-12/2026-12-23.md | newsletter |

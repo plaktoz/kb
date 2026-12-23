@@ -3,7 +3,7 @@ type: literature-note
 source_url: https://www.medicalnewstoday.com/articles/cutting-added-sugar-before-age-2-linked-lower-dementia-alzheimers-depression-risk-later-life
 author: Corrie Pelc
 tags: [nutrition, dementia, alzheimers, early-life-development]
-date_consumed: 2026-09-29
+date_consumed: 2026-12-23
 ---
 
 ## Summary
@@ -82,3 +82,18 @@ A HealthDay report on a study published in *Translational Psychiatry* (lead auth
 This corroborates and extends the anxiety-risk finding already logged above (20% lower anxiety risk) with underlying cohort size, brain-imaging detail, and a new food-preference finding.
 
 Source: https://www.usnews.com/news/health-news/articles/2026-09-24/sugar-exposure-in-early-life-linked-to-anxiety-risk-in-adulthood
+
+
+## Update (2026-12-23, ScienceDaily — General Psychiatry study on anxiety, depression and diagnosis timing)
+
+A ScienceDaily release on a study in *General Psychiatry* (Dou, Su, Huang et al., 2026; DOI: 10.1002/gps3.70038) adds a fourth paper to this same UK Biobank sugar-rationing natural experiment, focused on anxiety and depression:
+
+- Analyzed **66,223 UK Biobank participants** born around the September 1953 end of rationing; exposure was estimated from birth dates relative to the policy change, not individual diet records.
+- Any rationing exposure was linked to **17% lower anxiety risk** and **14% lower depression risk** versus no rationing.
+- Exposure from **conception through age two** showed larger effects: about **24% lower anxiety** and **21% lower depression** relative risk, with a **dose-response** pattern (longer exposure, greater reduction).
+- **Diagnosis timing**: among those rationed through the full first 1,000 days, anxiety was first diagnosed about **2 years later** and depression about **4 years later**.
+- Proposed mechanisms (stress regulation, inflammation, brain development) were **not directly tested**. The authors say the findings do not show that eating less sugar directly cuts risk, and unmeasured factors such as other maternal nutrition could contribute.
+
+This corroborates the anxiety/depression findings above with a larger cohort, a dose-response gradient, and a new delayed-onset finding.
+
+Source: https://www.sciencedaily.com/releases/2026/12/261218221256.htm
