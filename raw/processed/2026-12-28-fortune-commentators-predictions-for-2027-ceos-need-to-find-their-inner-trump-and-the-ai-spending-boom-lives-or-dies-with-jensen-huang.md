@@ -1,0 +1,92 @@
+---
+source_url: https://fortune.com/2026/12/28/2027-predictions-ceos-inner-trump-ai-spending-boom-jensen-huang-recession/
+author: Nick Lichtenberg
+date: 2026-12-28
+---
+
+# Fortune commentators’ predictions for 2027: CEOs 'need to find their inner Trump' and the AI spending boom lives or dies with Jensen Huang
+
+## 20 forecasters on 2027: No recession, more AI layoffs, the ‘death’ of PR, and other surprising predictions for the year ahead
+
+Will AI have cut or created more U.S. jobs by the end of next year? Does the AI spending boom keep going, or crack? Recession, yes or no?
+
+Fortune asked more than 20 forecasters—many of whom have contributed Commentary pieces this year to our publication—the same questions about 2027. Several in the group study the economy for a living, others have money or company on the line. On a surprising number of points, the answers line up. AI is cutting jobs, mostly ones that never get posted. The blank-check era of AI spending is over. Only one will call a recession. And the thing everyone is quietly afraid of is how much of the economy now rests on one industry, and at times on one man. Every call is in the scorecard at the bottom, and we’ll grade them next December.
+
+“No question it cuts more jobs than creates,” said Adam Mendelsohn, a PR and public-affairs strategist who advises some of the richest people in the country on their reputations. “There’s so much middle management and inefficiency in PR.” Chris Weller, founder of the ghostwriting firm 1-Across, put it at “100%,” and “especially true in my old industry of media and journalism.” Andrew Filev, who sold Wrike to Citrix for $2.25 billion and now runs For Good AI, called it a net negative in software and white-collar knowledge work, “and slightly net negative overall.”
+
+Amy Webb, CEO of Future Today Strategy Group and an NYU Stern professor, also sees a net loss, “but only slightly when you look at overall job numbers,” as slower hiring and the replacement of routine work outrun the new jobs. Her own field, strategic foresight, shows how: demand is up, “however, you now need fewer futurists per project to do the work because of AI.”
+
+Almost nobody expects a wave of pink slips. They expect the job that never gets posted. Michael Joseph, deputy chief investment officer at Meristead Wealth, said AI’s hit will come mostly from “jobs that are never created rather than existing jobs that are eliminated.” Mark Minevich, founder of Going Global Ventures, calls the AI pink slip “a job posting that never sees any light,” and puts the net loss at 700,000 to 1 million U.S. jobs by the end of 2027. Filev expects it to show up “as performance management, with the people who leave not being replaced”—a hiring freeze with a press release attached.
+
+Sahir Raoof, founder of Proximal Ventures, has the math for why the official counts will miss it: “If five analysts leave a consulting firm, two are replaced and the firm delivers 30% more client work the following year, there’s no ‘layoff’ announced.”
+
+The people paying for it are young. Katica Roy, founder and CEO of the Denver software company Pipeline, Bhaskar Chakravorti, dean of global business at Tufts University’s Fletcher School, and Maria Colacurcio, CEO of Syndio, each predicted on their own that the gap for 22- to 25-year-olds in AI-exposed jobs keeps widening. Colacurcio put a number on it: another 3% drop in 2027. Her corporate mantra for the year: “Do more with the same.”
+
+The economists see the same thing in the data. “AI is destroying entry-level jobs in AI-exposed industries,” said Steve Hanke, the Johns Hopkins economist known as the “Money Doctor” and a senior contributing columnist at Fortune. A Census Bureau working paper found employment of 22- to 24-year-olds in the most AI-exposed fifth of industries fell 12% over the 10 quarters after ChatGPT’s release, while employment in less-exposed industries held steady. On the other side of the ledger, Hanke said, AI “has increased the demand for and put a premium on workers with experience and the ability to make practical judgments.”
+
+Keith Ferrazzi, founder and chairman of Ferrazzi Greenlight, puts the losses in customer service and entry-level knowledge work, “even if the overall numbers still look close to even.” He thinks the net number is the wrong scoreboard. “I watched that play out as a kid in Pittsburgh when the mills closed, and the real question isn’t the net number,” he said. “It’s whether anybody builds the bridge from the job that’s going to the job that’s coming.”
+
+## The confession is the pitch
+
+The logic is hardwired in human incentives. If you tell your board AI is cutting heads, you sound like you’re ahead of the curve, but if you tell them you’re still hiring, you sound like a cost center.
+
+The layoff wave everyone feared at the start of this year didn’t come: Goldman Sachs economists wrote in their 2027 outlook that the layoff rate stayed historically low. Chakravorti expects employers to “blame AI for about 300,000 job cuts” next year anyway.
+
+Then there’s Peter Cappelli, Wharton’s contrarian management scholar, who thinks the bosses are telling a story. “Tricky one because we only know what businesses are claiming, and they have been claiming AI cuts jobs even when it hasn’t,” Cappelli said. His call: the claims will say AI cut far more jobs than it created, “but careful evidence will show the reverse although not by a lot.”
+
+Aaron Cannon, CEO of the AI research startup Outset, expects the data to lie in exactly that direction. CEOs “will blame AI for looking efficient whether it’s 5% true or 50% true, so it’s going to be really messy data,” he said. He thinks AI creates more jobs than it cuts: “There’s never been more demand for engineers than there is today.”
+
+A few bosses broke ranks outright. “No,” said Minna Song, cofounder and CEO of EliseAI, which sells AI to landlords and medical practices, and points to her own payroll: EliseAI announced plans last month to add 600 jobs in New York City, backed by up to $9.5 million in performance-based state tax credits tied to the hiring. Oliver Kharraz, CEO of Zocdoc, calls himself “a pragmatic optimist.” In 2026, “many companies made the mistake of reaching for layoffs first, and some of them are already rehiring,” he said. “I believe all of them will rehire in 2027.” Nic Puckrin, a cross-asset analyst and founder of Coin Bureau, agrees that companies “have over-fired,” and Josh Bersin, the HR industry analyst, expects “clear new careers focused on building and managing agents.”
+
+Stephen Messer, cofounder of Collective[i], splits the difference. “2027 will be a year of two truths,” he said. “AI will destroy jobs, and it will create more, just not in the same places.” He expects 500 million AI agents at work by year’s end, up from under 80 million. Derek Horstmeyer, a finance professor at George Mason University, thinks AI is getting blamed for something else entirely: “Job growth will slow in 2027 but not due to AI, due to immigration measures.” His AI number is net zero.
+
+## The blank checks stop
+
+On the money, the people who study markets are the bears. Hanke pointed to the bond market, where the realization has set in that AI revenue “will have to continue to surge for at least five years to make many of these projects viable.”
+
+Spreads on data-center project bonds widened by a median 118 basis points in three months, against 18 for the big cloud companies, according to Reuters’ analysis of LSEG data. “As night follows day, when debt becomes more expensive, leverage is reined in and companies spend less,” Hanke said. “It’s Econ 101.”
+
+Three others picked the same tell without comparing notes. Puckrin: “The more expensive it becomes for tech companies to borrow, the harder it will be to justify billions of new spending commitments.” Joseph is watching “the credit market’s willingness to finance the buildout.” Colacurcio goes further: “the financing will crack before the spending does,” and she’s watching “how much money chipmakers are guaranteeing so their customers can keep buying their chips.” Even Cannon, whose company sells AI, sees it: “the compute buildout is now financed by a lot of debt, so it’s likely there’ll be some kind of crack in the buildout.” Amy Webb, who thinks the boom lasts the year, would watch the neoclouds first: if CoreWeave, Nebius, Lambda or Crusoe “have trouble financing an expansion that probably points to trouble even before hyperscalers cut their spending.”
+
+The people closest to the buyers see the checkbook closing from the other side. Spending “slows considerably as CFOs in the client businesses stop writing the blank checks to introduce AI,” Cappelli said. “We are seeing this already as companies squeeze their allocation of AI tokens.” Ferrazzi and Song are both watching the renewal desk, the moment a customer has had a full year with the tools. Raoof’s version: “the second check a customer writes you is often considerably more informative than the first.” Aziz Megji, CFO of the work-management software company Asana, is one of those CFOs. Spending “will keep growing in 2027, but the blank-check era is ending,” he said. His tell is repeat usage: “are teams coming back to the same workflows, expanding them across the business and seeing measurable returns?” Weller expects companies to stop “giving everyone the same enterprise software and effectively saying ‘go crazy,’ which has yet to produce the intended results.”
+
+On the other side are the bulls. Filev, who personally put about two-thirds of the $35 million seed money into his new startup, Hops, says “it keeps going through 2027,” and named the test he’d fail on: by mid-2027, “some early-adopter Main Street businesses outside tech need to be posting real double-digit revenue or EBITDA gains from AI workflows.” Minevich expects hyperscaler capex to climb another 30% to 40%, with power as the weak point: “An announced gigawatt cannot run a single chip.” Chakravorti says Big Tech capex “will still top $1 trillion in 2027 even as growth slows,” as buyers trade down to cheaper “small AI.” Bersin says the boom “will accelerate.” Messer: “AI is demand led which means you should expect to see the boom continue.”
+
+The one straight head-to-head is over the price of compute. Sandhya Venkatachalam, founder of Axiom Partners, thinks investors have the cycle backward: “Instead of crashing like everyone expects, compute spot prices will rise sharply,” because models will take on far more work and demand for compute with it. Prashanth Vijay, cofounder and CEO of Flume Fabric, bets the other way: “The lack of powered sites and chips sitting in warehouses will drive chip costs down and therefore the price of building AI infra.”
+
+Mendelsohn, who makes a living managing public opinion, sees it as a narrative problem: “If the tech industry can win back the data center conversation, it keeps going.”
+
+## No recession, one man
+
+Only one forecaster would call a recession. Puckrin calls it “very likely.” The AI build-out has propped up the labor market, he says, and “if capital spending slows and the Fed hikes twice more, as projected, we could see the unemployment rate climb toward 5%.” He wouldn’t count on “either the Trump put or the Fed put to come to the rescue.”
+
+Everyone else says no, and the argument is over how bad “no” feels. The unemployment calls bunch up above November’s 4%: 4.4% from Colacurcio and Edward Chiu, founder and CEO of the AI health app Ren; 4.5% from Roy and Minevich; 4.7% to 4.8% from Chakravorti. Filev is betting it stays under 4.5%. “No recession, but it will feel like one if you’re one of the unlucky ones looking for work,” Chiu said. Roy’s explanation: “capital investment and productivity gains will sustain economic growth without generating a commensurate increase in employment.”
+
+Inflation splits them. Joseph sees core PCE ending 2027 “at around 3%,” and Chakravorti has headline CPI at or above 3%. Song and Horstmeyer both have it falling to 2.5%, though Horstmeyer puts recession odds at 20%. Cappelli’s version is “Recession no, slowdown yes,” with the 10-year yield rising toward “the historical average of 5.8%.” Raoof has “a hard time underwriting a meaningful decline in long-term rates.” Cannon’s no is “not a high-conviction no.” Webb’s answer started with “Oh god, I hate this question.” She says no, with a hedge for a move on Taiwan or a bad run of cloud quarters, and puts unemployment at about 4.5%.
+
+Three wouldn’t play. “Recession is the wrong question,” Messer said. “It’s a label applied months after the fact, and an AI-first economy moves too fast for that.” He expects the S&P 500 to rise, but concentrated “in companies swallowing whole sectors, as Anthropic is doing to enterprise software.” Kharraz: “I’ll leave the recession call to the economists.” Mendelsohn: “I don’t feel qualified to answer that.”
+
+Hanke’s answer was conditional, and the condition is the problem: “The U.S. economy is fueled by AI investment. If AI investment goes south, the U.S. economy will likely enter a recession.”
+
+The wild card is the man who’s too big to fail. Nvidia’s board ousted Jensen Huang this fall, then reinstated him on Nov. 23 after input from the White House. Weller calls Huang “the new tail that wags the dog of the U.S. economy.” His twisted optimism is that the episode will hold 2027 up, “because we saw briefly that the AI industry is too big to fail, even if that point of failure is one guy.” Horstmeyer’s version is blunter: AI spending stalls entirely “if Nvidia fires Huang again for the 2nd time.”
+
+## Winners and losers
+
+The things nobody expected are becoming widely expected, starting with security. Filev said spending on cybersecurity “will double in 2027 as human-directed, AI-driven attacks escalate,” with at least one attack disrupting infrastructure “for hundreds of thousands of people.” Puckrin expects cybercriminals using AI “to pull off a major bank hack.” Horstmeyer picked cybersecurity stocks as 2027’s big winners, with neocloud stocks and private credit firms like Blue Owl as the losers, and bitcoin at “20K or below.”
+
+Several calls are about who gets paid. Roy points out that labor’s share of nonfarm business output fell to 52.7% in the third quarter, a record low in BLS data going back to 1947, and she expects another record low by the third quarter of 2027. “Labor is a cost on a company’s income statement, but labor income also finances consumer demand,” she said. Colacurcio predicts a Fortune 500 company will post a job with “an AI allowance alongside the salary range.” Chakravorti expects at least one state to “defeat federal preemption to mandate corporate AI workforce-displacement disclosures” and to make large data centers “pay local residents a dividend.”
+
+The agents get real. Minevich expects at least one major enterprise software company, such as Microsoft, Salesforce or ServiceNow, to offer an AI agent contract that pays customers back when the agent’s work is “materially wrong and must be redone.” When the answer is wrong, he says, “it’s called a ‘warranty.’” Kharraz says “your next doctor’s appointment will be your agent’s idea.” Song predicts “millions of Americans will interact with AI more often when looking for an apartment or accessing healthcare than they will through tools like ChatGPT or Claude.” Raoof expects AI-native companies to cross $100 million in annual recurring revenue with fewer than 20 employees, and at least one to sell for more than $500 million “before ever raising a Series B.” Romain Moulin, CEO of the warehouse-robotics company Exotec, says the robotics bill comes due: after “a dizzying 2026 of massive robotics funding rounds,” 2027 “will need to show documented, practical use in everyday settings to sustain companies’ massive valuations.” Cannon expects that by the end of 2027, “90% of new products, marketing campaigns and strategic decisions will have been tested with simulated customers before they go live.” Webb expects a major AI company to buy a professional-services firm by the end of 2027, because “selling intelligence is easy—getting organizations to implement change is the hard part.”
+
+So does the fight over what people believe. Mendelsohn says “traditional PR is done.” His CEOs will need to find their “inner Trump,” which he defines as being “comfortable communicating directly and regularly.” Chiu predicts the first big AI health scandal “won’t be a hallucination; it’ll be an answer somebody paid to plant.” Weller expects a big-name “big think” author to put out a nonfiction book “purposely and explicitly written with or by AI” and call it a win for the technology.
+
+Two worry about what it does to our heads. Cappelli expects a boom in AI training courses that “will mostly just mean how to write a prompt,” while colleges still haven’t figured out that “AI tools are writing all the papers, and students are just reading AI summaries of course work.” “Companies could become collectively less intelligent even as every individual becomes more intelligent,” Ferrazzi warned.
+
+Joseph made the only housing call. He predicts Fannie Mae, Freddie Mac or a major lender will announce a portable-mortgage pilot in 2027, letting homeowners take their rate with them when they move. The idea has been kicking around Washington since Fannie and Freddie’s regulator said it was studying it last year. Joseph’s bet is that it finally ships, because “the solution to America’s frozen housing market may come from financial innovation rather than lower interest rates.”
+
+The two biggest swings are political. Puckrin thinks Trump will “wheel and deal with the Democrats and accomplish more legislatively than he did with the Republicans.” Messer’s is the one nobody else would touch: “Taiwan opting to reunite with China (no war needed) will throw everything into doubt.”
+
+Hanke’s wild card is the oldest worry in the book. “The inflation genie will remain out of the bottle,” he said. The Fed raised rates a quarter point on Dec. 9, to a range of 4% to 4.25%. Hanke argues that the bank capital rules regulators finalized the next day, which lower requirements starting in 2028, mean the Fed loosened rather than tightened. “Since there are few monetarists around anymore, no one seemed to notice,” he said.
+
+
+The opinions expressed in Fortune.com commentary pieces are solely the views of their authors and do not necessarily reflect the opinions and beliefs of Fortune.
