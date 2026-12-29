@@ -3,7 +3,7 @@ type: literature-note
 source_url: https://www.fool.com/investing/2026/12/20/damning-new-inflation-report-spells-disaster-for-donald-trump-economy-and-wall-street-ai-fueled-stock-market
 author: Sean Williams
 tags: [inflation, ai-infrastructure, import-prices, federal-reserve]
-date_consumed: 2026-12-22
+date_consumed: 2026-12-29
 ---
 
 ## Summary
@@ -25,6 +25,8 @@ Sean Williams argues that persistently elevated inflation, long blamed on "Trump
 - **Oil Shock**: The Hormuz closure disrupted about 20 million barrels per day.
 - **Deflation Reversed**: AI demand reversed 20 years of falling tech component prices.
 - **Import Price Surge**: Index hit 84.7, highest since December 2010, up nearly 18%.
+- **Updated PCE (Dec. 28 repost)**: The Fed's preferred PCE price index hit 3.8% in November, tied for second-highest since May 2023.
+- **Rate-Hike Cycle**: A Dec. 28 follow-up calls this the fourth rate-hiking cycle of the 21st century, with 2027 set to center on elevated inflation and rates.
 - **Earlier Surge**: Import prices rose 7.4% in H1 2026 to 77.1.
 - **Pricing Power**: Shortages give AI component makers record margins.
 - **Fed Response**: Two quarter-point hikes since mid-September; two more forecast for 2027.
