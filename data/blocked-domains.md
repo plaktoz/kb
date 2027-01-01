@@ -8,6 +8,7 @@ also covers its subdomains.
 
 | Domain | Source | Reason | Since |
 |--------|--------|--------|-------|
+| fastcompany.com | auto | 5 consecutive failed scrapes, last 2027-01-01 | 2026-10-18 |
 | hbr.org | auto | 2 consecutive failed scrapes, last 2026-11-08 | 2026-10-20 |
 | inc.com | auto | 2 consecutive failed scrapes, last 2026-11-30 | 2026-11-06 |
 | marketwatch.com | auto | 2 consecutive failed scrapes, last 2026-11-15 | 2026-09-30 |
