@@ -300,5 +300,32 @@ class BlocklistTest(unittest.TestCase):
         self.assertIn("| bad.com | auto |", (self.root / "data" / "blocked-domains.md").read_text())
 
 
+class ScratchDirTest(unittest.TestCase):
+    """A headless run may read and write the repo but not the system temp folder, so a run's queue and article text
+    live under the repo's gitignored .scratch/ folder."""
+
+    def test_scratch_dir_is_inside_the_repo_under_scratch_scrape(self):
+        root = Path(tempfile.mkdtemp())
+        path = sq.scratch_dir(root)
+        self.assertTrue(path.is_dir())
+        self.assertEqual(path.parent, root / ".scratch" / "scrape")
+
+    def test_two_runs_get_different_folders(self):
+        root = Path(tempfile.mkdtemp())
+        self.assertNotEqual(sq.scratch_dir(root), sq.scratch_dir(root))
+
+    def test_discover_default_queue_is_under_the_repo_not_the_system_temp_folder(self):
+        root = Path(tempfile.mkdtemp())
+        (root / "raw" / "url").mkdir(parents=True)
+        (root / "raw" / "processed").mkdir()
+        (root / "wiki").mkdir()
+        proc = subprocess.run([sys.executable, str(SCRIPT), "discover"], cwd=root, capture_output=True, text=True,
+                              timeout=60)
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        queue = Path(json.loads(proc.stdout)["queue"])
+        self.assertTrue(str(queue).startswith(str(root.resolve() / ".scratch")) or str(queue).startswith(str(root / ".scratch")), queue)
+        self.assertFalse(str(queue).startswith(tempfile.gettempdir()) and ".scratch" not in str(queue))
+
+
 if __name__ == "__main__":
     unittest.main()
