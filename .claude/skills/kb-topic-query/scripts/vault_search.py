@@ -29,7 +29,7 @@ import re
 import sys
 from datetime import date
 from pathlib import Path
-from typing import NamedTuple, Optional
+from typing import NamedTuple
 
 FIELDS = ("filename", "tags", "body")
 FRONT_RE = re.compile(r"\A---[ \t]*\n(.*?)^---[ \t]*$\n?", re.S | re.M)
@@ -47,8 +47,8 @@ class Note(NamedTuple):
     path: str
     stem: str
     title: str
-    date_consumed: Optional[str]
-    tags: list
+    date_consumed: str | None
+    tags: list[str]
     body: str
 
 
