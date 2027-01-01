@@ -28,7 +28,6 @@ Run from the vault root. Standard library only.
 import hashlib
 import json
 import re
-import socket
 import sys
 import tempfile
 import threading
@@ -226,7 +225,7 @@ RULES = [
      "subscribe prompt, {chars} chars visible"),
     ("thin", lambda s, h, d, u: bool(LIVE_BLOG_RE.search(u)), "live blog url"),
     ("thin", lambda s, h, d, u: len(d["text"]) < THIN_CHARS, "{chars} chars of text, likely js-rendered"),
-    ("ok", lambda s, h, d, u: len(d["text"]) > MAX_TEXT_CHARS, "{chars} chars of text, first %d kept" % MAX_TEXT_CHARS),
+    ("ok", lambda s, h, d, u: len(d["text"]) > MAX_TEXT_CHARS, f"{{chars}} chars of text, first {MAX_TEXT_CHARS} kept"),
     ("ok", lambda s, h, d, u: True, "{chars} chars of text"),
 ]
 
@@ -260,7 +259,7 @@ def _fetch(url):
 def probe_one(url, outdir):
     try:
         status, html, ctype = _fetch(url)
-    except (socket.timeout, TimeoutError):
+    except TimeoutError:
         return Probe(url, "unreachable", f"no response in {TIMEOUT_S}s")
     except urllib.error.URLError as e:
         # Not "dead": a sandbox without network (e.g. Cowork) fails the same way, and the
