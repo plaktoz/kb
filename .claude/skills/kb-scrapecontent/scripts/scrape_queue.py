@@ -66,6 +66,7 @@ PAYWALL_RE = re.compile(
 LIVE_BLOG_RE = re.compile(r"live-updates|/live/|liveblog", re.I)
 DEAD_STATUSES = {404, 410}
 DEAD_REASON_RE = re.compile(r"\b(404|410|dead|not found)\b", re.I)
+CELL_BREAK_RE = re.compile(r"[|\n]")
 BLOCK_STREAK = 2
 BLOCK_DAYS = 60
 BLOCKLIST = Path("data") / "blocked-domains.md"
@@ -424,7 +425,7 @@ def finalize(root, queue, rows):
     log = root / "kbm.log.md"
     today = date.today().isoformat()
     existing = set(log.read_text().splitlines())
-    lines = [f"| {today} | {re.sub(r'[|\n]', '/', r['filename'])} | {r['activity']} |" for r in rows]
+    lines = [f"| {today} | {CELL_BREAK_RE.sub('/', r['filename'])} | {r['activity']} |" for r in rows]
     for src in queue["sourceFiles"]:
         path = root / src
         done = path.with_name(path.name[: -len(".md")] + ".processed.md")
