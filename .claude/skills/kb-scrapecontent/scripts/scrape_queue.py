@@ -35,7 +35,7 @@ import time
 import urllib.error
 import urllib.request
 from dataclasses import asdict, dataclass
-from datetime import date
+from datetime import date, datetime
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import parse_qsl, urlencode, urlsplit
@@ -280,6 +280,15 @@ def probe_one(url, outdir):
     return p
 
 
+def scratch_dir(root, stamp=None):
+    """A folder inside the repo, gitignored (.scratch/), for one run's queue and article text. A headless run can
+    read and write the repo under its permission rules, but not the system temp folder, so the scrape lives here."""
+    stamp = stamp or datetime.now().strftime("%Y%m%d-%H%M%S-%f")
+    path = Path(root) / ".scratch" / "scrape" / stamp
+    path.mkdir(parents=True, exist_ok=True)
+    return path
+
+
 def probe_all(urls, outdir=None):
     # Daemon threads, not ThreadPoolExecutor: its workers are joined at exit, so one
     # slow-drip server would hold the process open past the deadline.
@@ -446,8 +455,8 @@ def main(argv):
     if cmd == "probe" and args:
         out = [asdict(p) for p in probe_all(args)]
     elif cmd == "discover":
-        path = Path(args[args.index("--out") + 1]) if "--out" in args else \
-            Path(tempfile.mkdtemp(prefix="kb-scrape-")) / "queue.json"
+        path = Path(args[args.index("--out") + 1]) if "--out" in args else scratch_dir(root) / "queue.json"
+        path.parent.mkdir(parents=True, exist_ok=True)
         queue = discover(root, path.parent)
         path.write_text(json.dumps(queue, indent=1))
         items = queue["items"]
