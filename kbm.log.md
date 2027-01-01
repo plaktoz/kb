@@ -7020,3 +7020,43 @@
 | 2027-01-01 | wiki/finance/ibm-stock-bears-missing-mainframe-software-z17-trefis-dec31-2026.md | ingest |
 | 2027-01-01 | wiki/learning/year-ender-2026-education-sector-priorities-2027-india-experts.md | ingest |
 | 2027-01-01 | daily-update/2027-01/2027-01-01.md | newsletter |
+| 2027-01-01 | 2027-01-01-news-aggregation-2.md | news-fetch |
+| 2027-01-01 | 2026-12-30-nvidia-aims-to-create-leading-ai-models-huang-enters-openai-and-anthropic-territory.md | scrape |
+| 2027-01-01 | 2026-12-30-sarvam-ais-41-million-bet-ai-that-speaks-indian-languages.md | scrape |
+| 2027-01-01 | 2026-12-30-billion-dollar-startup-acquisitions-surge-as-ai-and-biotech-fuel-m-a-boom.md | scrape |
+| 2027-01-01 | 2026-12-31-ai-skills-to-learn-in-2027-6-worth-your-time-ranked.md | scrape |
+| 2027-01-01 | 2027-01-01-international-day-of-education-2027-the-right-to-education-throughout-life-in-the-age-of-ai.md | scrape |
+| 2027-01-01 | 2026-12-31-copper-prices-jump-the-most-since-july-2025-after-trumps-15-tariff.md | scrape |
+| 2027-01-01 | 2026-12-31-sp-500-ends-2026-up-6-1-in-weakest-year-since-2022-after-fourth-straight-daily-loss.md | scrape |
+| 2027-01-01 | 2026-12-31-markets-slide-oil-prices-soar-and-treasury-yields-tick-higher-to-close-out-a-turbulent-2026.md | scrape |
+| 2027-01-01 | 2026-12-30-deep-work-setup-for-2027-a-practical-guide.md | scrape |
+| 2027-01-01 | 2026-12-30-best-focus-apps-2027.md | scrape |
+| 2027-01-01 | 2026-12-27-7-small-habits-that-will-make-2027-the-most-productive-year-of-your-life.md | scrape |
+| 2027-01-01 | 2026-12-31-most-people-dont-disclose-their-intent-before-dying-by-suicide-new-study-says.md | scrape |
+| 2027-01-01 | 2026-12-30-the-leadership-decisions-that-will-matter-most-in-2027.md | scrape |
+| 2027-01-01 | 2026-12-29-executive-decision-making-in-2027-better-judgement-better-outcomes.md | scrape |
+| 2027-01-01 | 2026-12-31-microsoft-stock-is-set-to-end-2026-lower-whats-going-on.md | scrape |
+| 2027-01-01 | 2026-12-31-anthropic-confirms-failed-cyberattacks-amid-google-ai-breach.md | scrape |
+| 2027-01-01 | 2026-12-31-wall-street-just-had-its-worst-year-since-2022-but-there-were-plenty-of-market-winners-in-2026.md | scrape |
+| 2027-01-01 | https://www.forbes.com/sites/dianehamilton/2027/01/01/why-employee-development-should-include-skills-employees-value/ (bot challenge page; tavily_extract: domain not supported) | scrape-failed |
+| 2027-01-01 | https://www.cleveland.com/news/2026/12/weight-loss-drugs-linked-to-a-rare-health-issue-in-new-study.html (bot challenge page, HTTP 403; tavily_extract: domain not supported) | scrape-failed |
+| 2027-01-01 | https://www.pbs.org/newshour/health/exercising-to-your-own-playlist-is-sound-advice-research-shows-heres-what-works-best (js-rendered; tavily_extract returned only a teaser) | scrape-failed |
+| 2027-01-01 | 2027-01-01-news-aggregation-2.processed.md | archive |
+| 2027-01-01 | wiki/productivity/seven-small-habits-productive-2027-hartley.md | ingest |
+| 2027-01-01 | wiki/strategy/executive-decision-acceleration-judgement-2027-sixsess.md | ingest |
+| 2027-01-01 | wiki/productivity/best-focus-apps-2027-match-tool-to-distraction.md | ingest |
+| 2027-01-01 | wiki/finance/billion-dollar-startup-acquisitions-surge-ai-biotech-2026.md | ingest |
+| 2027-01-01 | wiki/productivity/deep-work-setup-2027-six-step-guide-blokr.md | ingest |
+| 2027-01-01 | wiki/technology/nvidia-leading-ai-model-company-huang-no-priors-nemotron-4.md | ingest |
+| 2027-01-01 | wiki/technology/sarvam-ai-41-million-indian-language-voice-ai.md | ingest |
+| 2027-01-01 | wiki/strategy/leadership-decisions-2027-ai-value-authority-workforce-resilience-hawk.md | ingest |
+| 2027-01-01 | wiki/learning/ai-skills-to-learn-2027-six-ranked-felloai.md | ingest |
+| 2027-01-01 | wiki/technology/anthropic-confirms-failed-cyberattacks-amodei-security-race-to-the-top-bleepingcomputer.md | ingest |
+| 2027-01-01 | wiki/finance/copper-prices-jump-15-percent-refined-copper-tariff-cnbc-dec31-2026.md | ingest |
+| 2027-01-01 | wiki/finance/markets-slide-oil-soar-yields-rise-turbulent-2026-close-ap-dec31-2026.md | ingest |
+| 2027-01-01 | wiki/finance/microsoft-msft-ends-2026-lower-ives-600-700-counterpoint-capex-benzinga-dec31-2026.md | ingest |
+| 2027-01-01 | wiki/health/silent-suicide-deaths-no-documented-disclosure-jama-psychiatry-weill-cornell.md | ingest |
+| 2027-01-01 | wiki/finance/sp500-ends-2026-up-6-1-weakest-year-since-2022-fourth-straight-loss-stockanalysis-dec31-2026.md | ingest |
+| 2027-01-01 | wiki/finance/wall-street-worst-year-since-2022-2026-winners-losers-cnn-dec31-2026.md | ingest |
+| 2027-01-01 | wiki/learning/unesco-uil-international-day-of-education-2027-lifelong-learning-ai-webinar.md | ingest |
+| 2027-01-01 | daily-update/2027-01/2027-01-01-2.md | newsletter |
