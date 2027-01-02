@@ -1,0 +1,49 @@
+---
+source_url: https://www.livemint.com/market/stock-market-news/us-markets-today-why-did-nasdaq-dow-jones-and-s-p-500-end-2026-in-red-3-key-factors-behind-wall-streets-selloff-11798771720439.html
+author: Vaamanaa Sethi
+date: 2027-01-01
+---
+
+# US markets today: Why did Nasdaq, Dow Jones, S&P 500 end 2026 in the red? 3 key factors for Wall Street's sell-off
+
+## US markets today: The Dow Jones Industrial Average declined 0.88% to close at 49,520.78 on Thursday, December 31. The S&P 500 dropped 0.90% to 7,265.61, while the technology-heavy Nasdaq Composite fell 0.96% to 24,493.17.
+
+US markets today: The Wall Street ended the final trading session of 2026 on a weak note, with the Nasdaq Composite, Dow Jones Industrial Average and S&P 500 closing in the red on Thursday, December 31, amid mounting geopolitical tensions, rising crude oil prices and renewed inflation concerns.
+
+The Dow Jones Industrial Average declined 0.88% to close at 49,520.78 on Thursday, December 31. The S&P 500 dropped 0.90% to 7,265.61, while the technology-heavy Nasdaq Composite fell 0.96% to 24,493.17. All three benchmark indices extended their losing streak to four consecutive sessions, marking a weak end to the year.
+
+Despite the late-year sell-off, all three indices ended 2026 with annual gains. The S&P 500 advanced 6.1%, the Nasdaq Composite gained 5.38%, while the Dow Jones rose 3.03%. However, the final-session losses reflected growing investor concerns over the economic and geopolitical outlook for 2027.
+
+## What's behind the plunge in US futures today?
+
+Three major factors weighed on Wall Street sentiment during the final trading session of 2026.
+
+## 1] US-Iran tensions push crude oil prices higher
+
+Geopolitical concerns were among the biggest triggers for the sell-off after reports suggested that US President Donald Trump was considering another round of military strikes against Iran.
+
+The possibility of renewed military action raised concerns about disruptions to oil supplies from West Asia, pushing crude prices sharply higher. Brent crude climbed above $90 per barrel, while US West Texas Intermediate (WTI) also recorded significant gains.
+
+Higher crude oil prices tend to fuel inflationary concerns by increasing transportation, manufacturing and energy costs. This could complicate the US Federal Reserve's efforts to bring inflation under control and potentially delay interest-rate cuts.
+
+However, despite the immediate price surge, underlying oil market indicators suggest that supply could exceed demand over the coming 12 months.
+
+## 2] Copper tariffs raise trade and inflation concerns
+
+Another factor weighing on investor sentiment was the US administration's decision to impose a 15% import tariff on refined copper, effective January 1, 2027. The tariff is scheduled to increase to 30% from January 1, 2028.
+
+The announcement triggered a sharp rally in international copper prices, with copper futures surging as much as 10% amid concerns over supply availability and increased buying ahead of the tariff implementation.
+
+While higher copper prices could benefit mining companies, they may increase input costs for manufacturers across industries such as electrical equipment, construction, automobiles and infrastructure.
+
+The development also revived broader concerns about trade tensions and the potential inflationary impact of tariffs.
+
+## 3] US Treasury yields surge, dollar strengthens
+
+Rising bond yields added another layer of pressure on Wall Street equities. The benchmark US 10-year Treasury yield climbed above 5.2%, marking its highest year-end closing level since 1999.
+
+The increase in Treasury yields reflected renewed inflation concerns and expectations that the Federal Reserve may need to maintain a tighter monetary policy or consider further interest-rate hikes in 2027.
+
+Meanwhile, the US dollar strengthened, with the US Dollar Index moving towards the 107.5 level. A stronger dollar can also weigh on commodities priced in the greenback and affect the earnings outlook for multinational companies generating revenue overseas.
+
+Disclaimer: This story is for educational purposes only. Please consult with an investment advisor before making any investment decisions.
