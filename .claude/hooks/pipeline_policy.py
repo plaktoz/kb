@@ -50,7 +50,7 @@ READ_ONLY = {"ls", "cat", "head", "tail", "wc", "grep", "egrep", "rg", "sort", "
              "printf", "date", "pwd", "true", "false", "test", "[", "[[", "basename", "dirname", "stat",
              "diff", "jq", "file", "realpath", "which", "sleep", "find", "sed", "awk"}
 GIT_READ = {"status", "diff", "log", "show", "rev-parse", "symbolic-ref", "ls-files", "describe", "blame",
-            "cat-file", "shortlog", "fetch", "check-ignore"}
+            "cat-file", "shortlog", "fetch", "check-ignore", "reflog", "ls-remote"}
 GH_ALLOWED = {"pr": {"create", "view", "list", "checks", "diff", "status", "merge", "comment"},
               "issue": {"list", "view", "comment", "close"}, "repo": {"view"}, "label": {"list"},
               "auth": {"status"}}
@@ -285,7 +285,10 @@ class Policy:
         if os.path.expanduser(prog) == os.path.expanduser(NOTIFY):
             return
         if "/" in prog:
-            raise Unknown(f"program by path: {prog}")
+            if prog.rsplit("/", 1)[1] in READ_ONLY and prog.startswith(("/bin/", "/usr/bin/")):
+                prog = prog.rsplit("/", 1)[1]  # the same read-only program, called by its full path
+            else:
+                raise Unknown(f"program by path: {prog}")
         handler = getattr(self, "do_" + prog.replace("[", "test"), None)
         if prog in READ_ONLY:
             self.read_only(prog, rest)
@@ -450,8 +453,12 @@ class Policy:
             if any(a.startswith("--output") for a in rest):
                 raise Unknown("git writes a file")
         elif sub == "branch":
-            if not set(rest) <= {"--show-current", "-a", "-r", "-v", "-vv", "--list"}:
+            # listing only: any name given without --list would create or delete a branch
+            listing = {"--show-current", "-a", "-r", "-v", "-vv", "--list", "-l", "--merged", "--no-merged"}
+            if any(a.startswith("-") and a not in listing and not a.startswith(("--merged", "--no-merged")) for a in rest):
                 raise Unknown("git branch changes branches")
+            if any(not a.startswith("-") for a in rest) and "--list" not in rest and "-l" not in rest:
+                raise Unknown("git branch with a name creates or deletes a branch")
         elif sub in ("checkout", "switch"):
             names = [a for a in rest if a not in ("-b", "-c", "-q", "--quiet")]
             if not 1 <= len(names) <= 2 or not all(n == "main" or n == "origin/main" or BRANCH.match(n) for n in names):
@@ -463,6 +470,7 @@ class Policy:
             for p in moved:
                 self.write_target(p)
         elif sub == "add":
+            rest = [a for a in rest if a not in ("-A", "--all", "-u")] if any(a in ("-A", "--all", "-u") for a in rest) else rest
             for p in self.paths(rest, set()):
                 rel = self.rel(self.resolve(p))
                 if rel in (None, ".") or any(rel == d or rel.startswith(d + "/") for d in NOT_ADDABLE):

@@ -184,6 +184,13 @@ class BashAllowed(PolicyCase):
                      "gh pr merge 286 --merge --delete-branch 2>&1 | tail -5; git checkout -q main 2>&1 | tail -2; git pull -q --ff-only origin main 2>&1 | tail -2")
         self.no_answer("git checkout -q evil", "git checkout -q -- wiki/a.md", "git switch -q HEAD~2")
 
+    def test_pipeline_git_and_system_commands(self):
+        self.allowed("/bin/date +%Y-%m-%d-%H%M", "/usr/bin/date +%u", "git reflog -8", "git ls-remote --heads origin daily/x",
+                     "git branch --list 'daily/*'", "git branch -vv | grep '^\\*'", "git add -A daily-update raw wiki data kbm.log.md",
+                     "git add -A raw/processed raw/url")
+        self.no_answer("/bin/rm -rf x", "/tmp/evil", "git branch -D daily/x", "git branch newname", "git add -A .claude",
+                       "git add -A data/investments.md", "git add -A .claude/settings.json")
+
     def test_sed_and_awk_that_only_print(self):
         self.allowed("sed -n '1,40p' .claude/skills/kb-x/SKILL.md", "sed -E 's/^a: //' wiki/technology/a.md | head -3",
                      "sed -n '/Step 4/,$p' raw/a.md | head -150", "awk '{print $1}' raw/a.md")
