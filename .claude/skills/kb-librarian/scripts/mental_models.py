@@ -25,11 +25,14 @@ Run from the vault root. Standard library only.
 """
 import argparse
 import json
+import logging
+import os
 import re
 import sys
 from collections import Counter
 from pathlib import Path
 
+log = logging.getLogger("mental_models")
 LIST_PATH = Path("data/mental-models.md")
 EXCLUDED_PATH = Path("data/mental-models-excluded.md")
 OLD_SECTION = re.compile(r"^## 🧠 First Principles & Mental Models\n(.*?)(?=^## |\Z)", re.S | re.M)
@@ -70,33 +73,48 @@ def variant_key(name):
 
 def harvest(roots=(Path("wiki"), Path("topics"))):
     uses = Counter()
+    files = with_models = 0
     for path in (p for root in roots for p in root.rglob("*.md")):
+        files += 1
         text = path.read_text(errors="ignore")
+        before = sum(uses.values())
         for section, entry in ((OLD_SECTION, OLD_ENTRY), (NEW_SECTION, NEW_ENTRY)):
             match = section.search(text)
             if match:
                 uses.update(name.strip() for name in entry.findall(match.group(1)))
+        if sum(uses.values()) > before:
+            with_models += 1
+            log.debug("%s: %d model link(s)", path, sum(uses.values()) - before)
+    log.info("harvested %d model link(s) covering %d distinct name(s) from %d of %d note(s) in %s",
+             sum(uses.values()), len(uses), with_models, files, ", ".join(str(r) for r in roots))
     return uses
 
 
 def load_list(path=LIST_PATH):
     if not path.exists():
+        log.warning("%s does not exist, starting from an empty list", path)
         return {}
     entries = {}
     for canonical, aliases in ROW.findall(path.read_text()):
         entries[canonical] = [a for a in aliases.split(ALIAS_SEP) if a.strip()]
+    log.info("loaded %d listed model(s) and %d alias(es) from %s", len(entries),
+             sum(len(a) for a in entries.values()), path)
     return entries
 
 
 def load_excluded(path=EXCLUDED_PATH):
     if not path.exists():
+        log.debug("%s does not exist, no excluded names", path)
         return []
-    return [line[2:].strip() for line in path.read_text().splitlines() if line.startswith("- ")]
+    names = [line[2:].strip() for line in path.read_text().splitlines() if line.startswith("- ")]
+    log.info("loaded %d excluded name(s) from %s", len(names), path)
+    return names
 
 
 def write_excluded(names, path=EXCLUDED_PATH):
     body = "\n".join(f"- {n}" for n in sorted(set(names), key=str.lower))
     path.write_text(EXCLUDED_HEADER + body + "\n")
+    log.info("wrote %d excluded name(s) to %s", len(set(names)), path)
 
 
 def lookup(entries):
@@ -125,6 +143,7 @@ def cmd_names(_):
 
 def save(entries):
     LIST_PATH.write_text(render(entries, harvest()))
+    log.info("rewrote %s with fresh use counts", LIST_PATH)
     print(f"wrote {LIST_PATH} ({len(entries)} models)")
 
 
@@ -142,6 +161,7 @@ def cmd_build(args):
     else:
         entries = load_list()
     if not entries:
+        log.error("build has no entries to write")
         sys.exit("no entries: pass --map or create data/mental-models.md first")
     save(entries)
 
@@ -157,6 +177,7 @@ def cmd_add(args):
     if args.name.lower() in covered(entries):
         sys.exit(f"already listed: {args.name}")
     entries[args.name] = []
+    log.info("adding model %r", args.name)
     drop_excluded(args.name)
     save(entries)
 
@@ -168,6 +189,7 @@ def cmd_alias(args):
     if args.name.lower() in covered(entries):
         sys.exit(f"already listed: {args.name}")
     entries[args.to].append(args.name)
+    log.info("adding %r as an alias of %r", args.name, args.to)
     drop_excluded(args.name)
     save(entries)
 
@@ -188,10 +210,20 @@ def cmd_unlisted(_):
         if name.lower() in exact:
             continue
         out.append({"name": name, "uses": count, "likely_alias_of": by_key.get(variant_key(name))})
+    log.info("%d unlisted name(s), %d with a likely alias match", len(out),
+             sum(1 for o in out if o["likely_alias_of"]))
     print(json.dumps(out, indent=2, ensure_ascii=False))
 
 
+def configure_logging():
+    """Progress goes to stderr, so stdout stays what the skills parse. KB_LOG_LEVEL=DEBUG shows more detail."""
+    level = getattr(logging, os.environ.get("KB_LOG_LEVEL", "").upper(), None)
+    logging.basicConfig(level=level if isinstance(level, int) else logging.INFO, stream=sys.stderr,
+                        format="%(asctime)s %(levelname)s [%(name)s] %(message)s", datefmt="%H:%M:%S")
+
+
 def main():
+    configure_logging()
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = parser.add_subparsers(dest="cmd", required=True)
     sub.add_parser("names").set_defaults(func=cmd_names)
@@ -208,6 +240,7 @@ def main():
     alias.add_argument("--to", required=True)
     alias.set_defaults(func=cmd_alias)
     args = parser.parse_args()
+    log.debug("command %s", args.cmd)
     args.func(args)
 
 

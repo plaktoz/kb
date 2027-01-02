@@ -25,12 +25,15 @@ then anywhere, then total body occurrences, then date_consumed (undated last), t
 Run from the vault root. Standard library only.
 """
 import json
+import logging
+import os
 import re
 import sys
 from datetime import date
 from pathlib import Path
 from typing import NamedTuple
 
+log = logging.getLogger("vault_search")
 FIELDS = ("filename", "tags", "body")
 FRONT_RE = re.compile(r"\A---[ \t]*\n(.*?)^---[ \t]*$\n?", re.S | re.M)
 DATE_CONSUMED_RE = re.compile(r"^date_consumed:\s*['\"]?(\d{4}-\d{2}-\d{2})", re.M)
@@ -117,16 +120,30 @@ def hits(note, terms):
 
 def search(root, terms, category=None, since=None, until=None, limit=None, topics=False):
     found = []
-    for path in candidates(root, category, topics):
+    paths = candidates(root, category, topics)
+    log.info("searching %d note(s) in %s for %d term(s): %s", len(paths),
+             "topics/" if topics else f"wiki/{category}/" if category else "wiki/",
+             len(terms), ", ".join(t.text for t in terms))
+    undated = 0
+    for path in paths:
         note = load(root, path)
         if since or until:
-            if not note.date_consumed or (since and note.date_consumed < since) \
-                    or (until and note.date_consumed > until):
+            if not note.date_consumed:
+                undated += 1
+                continue
+            if (since and note.date_consumed < since) or (until and note.date_consumed > until):
                 continue
         if hit := hits(note, terms):
             found.append(hit)
+    if undated:
+        log.info("dropped %d note(s) with no date_consumed because --since or --until was given", undated)
     found.sort(key=lambda h: h["out"]["path"])
     found.sort(key=lambda h: h["rank"], reverse=True)
+    log.info("%d note(s) matched, returning %s", len(found), "all" if limit is None else f"the top {limit}")
+    if not found:
+        log.warning("no note matched any term; try synonyms or drop the filters")
+    for h in found[:limit]:
+        log.debug("match %s terms=%s via=%s", h["out"]["path"], h["out"]["terms"], h["out"]["matched"])
     return {"total": len(found), "notes": [h["out"] for h in found[:limit]]}
 
 
@@ -143,7 +160,15 @@ def _limit(text):
     return int(text)
 
 
+def configure_logging():
+    """Progress goes to stderr, so stdout stays what the skills parse. KB_LOG_LEVEL=DEBUG shows more detail."""
+    level = getattr(logging, os.environ.get("KB_LOG_LEVEL", "").upper(), None)
+    logging.basicConfig(level=level if isinstance(level, int) else logging.INFO, stream=sys.stderr,
+                        format="%(asctime)s %(levelname)s [%(name)s] %(message)s", datefmt="%H:%M:%S")
+
+
 def main(argv):
+    configure_logging()
     opts, terms, args = {}, [], iter(argv)
     for arg in args:
         if arg in ("--category", "--since", "--until", "--limit"):
