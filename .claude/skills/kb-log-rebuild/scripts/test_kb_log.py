@@ -86,6 +86,12 @@ class VaultTest(unittest.TestCase):
         self.assertEqual([r["path"] for r in kb_log.rows(self.root)],
                          ["wiki/health/sleep.md", "wiki/finance/fed-cuts.md", None])
 
+    def test_rows_count_tallies_by_activity(self):
+        self.write_log("| 2026-10-05 | wiki/finance/a.md | ingest |\n| 2026-10-06 | wiki/finance/b.md | ingest |\n"
+                       "| 2026-10-06 | x.md | scrape |\n")
+        out = json.loads(self.cli("rows", "--since", "2026-10-06", "--count").stdout)
+        self.assertEqual(out, {"total": 2, "by_activity": {"ingest": 1, "scrape": 1}})
+
     def test_rows_filter_by_date_range(self):
         got = kb_log.rows(self.root, ("ingest",), since="2026-10-02", until="2026-10-03")
         self.assertEqual([(r["date"], r["file"]) for r in got],

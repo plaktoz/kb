@@ -136,6 +136,13 @@ class BashAllowed(PolicyCase):
                        "for f in raw/*.md data/investments.md; do echo x > $f; done",
                        "for f in ../*.md; do echo x > $f; done")
 
+    def test_trimmed_loop_values_are_checked_as_paths(self):
+        self.allowed("for f in raw/2026-12-31-x-y-z.md; do mv $f raw/processed/2027-01-02-${f#*-*-*-}; done",
+                     "for f in raw/a.md; do echo x > raw/${f%.md}.txt; done")
+        self.no_answer("for f in x/kbm.log.md; do echo x > ${f#x/}; done", "for f in ../kbm.log.md; do echo x > ${f#../}; done",
+                       "for f in wiki/../kbm.log.md; do echo x > ${f%%*/}; done",
+                       "for f in data/investments.md; do echo x > ${f#x}; done")
+
     def test_sed_and_awk_that_only_print(self):
         self.allowed("sed -n '1,40p' .claude/skills/kb-x/SKILL.md", "sed -E 's/^a: //' wiki/technology/a.md | head -3",
                      "sed -n '/Step 4/,$p' raw/a.md | head -150", "awk '{print $1}' raw/a.md")

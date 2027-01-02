@@ -8,6 +8,7 @@
                                             list matching rows as {date, file, activity, note, path},
                                             in log order, keeping only the latest row per wiki note
                                             (or per File cell, for rows that name no live note)
+  kb_log.py rows ... --count                print {"total": N, "by_activity": {activity: N}} instead of the rows
   kb_log.py week [DATE]                     ISO week of DATE (default today): {year, week, monday, sunday}
   kb_log.py reconcile [--dry-run]           drop blank lines inside the table, append an ingest row for
                                             every wiki note no ingest or ingest-dupe row points to (dated by
@@ -233,10 +234,17 @@ def main(argv):
     elif cmd == "append" and len(args) == 3:
         out = append(root, [{"date": args[0], "file": args[1], "activity": args[2]}])
     elif cmd == "rows":
+        count = "--count" in args
+        args = [a for a in args if a != "--count"]
         activity = _flag(args, "--activity")
         since, until = _flag(args, "--since"), _flag(args, "--until")
         out = rows(root, _activities(activity.split(",")) if activity else None,
                    since and _iso(since, "--since"), until and _iso(until, "--until"))
+        if count:
+            by = {}
+            for r in out:
+                by[r["activity"]] = by.get(r["activity"], 0) + 1
+            out = {"total": len(out), "by_activity": dict(sorted(by.items()))}
     elif cmd == "week" and len(args) <= 1:
         out = week(date.fromisoformat(_iso(args[0], "DATE")) if args else date.today())
     elif cmd == "reconcile" and args in ([], ["--dry-run"]):
