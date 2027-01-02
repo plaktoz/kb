@@ -7277,3 +7277,40 @@
 | 2027-01-02 | wiki/strategy/all-models-are-wrong-but-some-are-useful-jd-meier.md | ingest |
 | 2027-01-02 | wiki/finance/dow-sp500-nasdaq-100-2027-forecast-over-under-consumer-earnings-fed-hikes-fxempire-jan2-2027.md | ingest |
 | 2027-01-02 | daily-update/2027-01/2027-01-02-5.md | newsletter |
+| 2027-01-02 | 2027-01-02-news-aggregation-6.md | news-fetch |
+| 2027-01-02 | 2027-01-01-four-people-60-days-could-this-new-ai-model-challenge-the-tech-giants.md | scrape |
+| 2027-01-02 | 2027-01-01-openai-anthropic-google-meta-and-other-ai-companies-will-be-regulated-under-new-yorks-raise-act-which-goes-into-effect-jan-1.md | scrape |
+| 2027-01-02 | 2027-01-01-the-rise-of-the-alt-ai-accelerators.md | scrape |
+| 2027-01-02 | 2026-12-31-can-an-ai-math-tutor-help-students-solve-problems-without-revealing-the-answers.md | scrape |
+| 2027-01-02 | 2027-01-02-how-to-build-an-l-and-d-strategy-that-connects-skills-to-business-goals.md | scrape |
+| 2027-01-02 | https://syncai.news/article/finishing-is-not-learning-massive-personalized-learning-as-a-loop-between-learne-1ba9ca (syncai.news only serves a preview (title, authors, "complete article is on the publisher's site" note). Both the probe file and the single Tavily extract returned no article body.) | scrape-failed |
+| 2027-01-02 | 2026-12-31-no-santa-and-a-death-cross-2027-trading-kicks-off-next-week-on-tough-footing.md | scrape |
+| 2027-01-02 | 2027-01-01-us-stocks-log-worst-final-trading-day-in-over-a-decade-as-81-oil-and-15-copper-tariff-hit-wall-street.md | scrape |
+| 2027-01-02 | 2026-12-31-markets-slides-oil-prices-soar-and-treasury-yields-tick-higher-to-close-out-a-turbulent-2026.md | scrape |
+| 2027-01-02 | 2026-12-31-these-5-productivity-habits-i-started-in-2026-are-coming-with-me-into-2027.md | scrape |
+| 2027-01-02 | 2026-12-31-how-can-we-use-the-fresh-start-effect-to-build-habits-that-outlast-january.md | scrape |
+| 2027-01-02 | 2027-01-01-could-the-rise-of-weight-loss-medications-also-have-an-environmental-upside.md | scrape |
+| 2027-01-02 | 2026-12-27-annual-competitor-analysis-for-2027-how-to-review-what-rivals-did-in-2026-before-you-plan.md | scrape |
+| 2027-01-02 | 2027-01-01-ai-bubble-in-2027-how-to-pivot-your-corporate-tech-strategy.md | scrape |
+| 2027-01-02 | 2027-01-01-500-mw-of-google-tpus-loom-over-nvidia-s-741b-fiscal-plan.md | scrape |
+| 2027-01-02 | 2027-01-01-vanguard-all-world-etf-four-down-days-on-wall-street-a-fed-leaning-toward-2027-hikes-and-a-december.md | scrape |
+| 2027-01-02 | 2027-01-01-retail-investors-pour-7-7b-into-singapore-stocks-in-2026.md | scrape |
+| 2027-01-02 | 2027-01-02-news-aggregation-6.processed.md | archive |
+| 2027-01-02 | wiki/strategy/annual-competitor-analysis-2027-review-rivals-2026-timeline-react-watch-ignore.md | ingest |
+| 2027-01-02 | wiki/productivity/employees-want-to-leave-behind-2026-eight-workplace-practices-people-matters.md (same article via anz mirror URL, no new info) | ingest-dupe |
+| 2027-01-02 | wiki/learning/ai-math-tutor-hints-not-answers-mixed-evidence-2024-2026-science-times.md | ingest |
+| 2027-01-02 | wiki/productivity/fresh-start-effect-habits-implementation-intentions-66-days-vogue-adria.md | ingest |
+| 2027-01-02 | wiki/finance/markets-slide-oil-soar-yields-rise-turbulent-2026-close-ap-dec31-2026.md (same AP story syndicated via adn.com, no new info) | ingest-dupe |
+| 2027-01-02 | wiki/finance/no-santa-death-cross-2027-trading-fed-hike-87-percent-jobs-cnbc-dec31-2026.md | ingest |
+| 2027-01-02 | wiki/productivity/five-research-habits-keep-timestamps-onetab-todoist-gemini-clipboard.md | ingest |
+| 2027-01-02 | wiki/technology/google-tpu-500mw-crux-ai-nvidia-741b-fiscal-2028-plan.md | ingest |
+| 2027-01-02 | wiki/strategy/ai-bubble-2027-infrastructure-squeeze-enterprise-tech-strategy-pivot.md | ingest |
+| 2027-01-02 | wiki/health/glp1-environmental-impact-depends-on-diet-oxford-nature-food.md | ingest |
+| 2027-01-02 | wiki/technology/river-ai-river-1-base-four-people-60-days-open-weight-moe.md | ingest |
+| 2027-01-02 | wiki/technology/new-york-raise-act-takes-effect-six-frontier-developers-registered.md | ingest |
+| 2027-01-02 | wiki/finance/singapore-retail-investors-7-7b-net-buying-2026-sgx-banks-reits-straits-times-jan1-2027.md | ingest |
+| 2027-01-02 | wiki/technology/alt-ai-accelerators-cerebras-nextsilicon-sambanova-inspire-register-jan1-2027.md | ingest |
+| 2027-01-02 | wiki/finance/us-stocks-worst-final-trading-day-since-2015-oil-81-copper-tariff-ibtimes-jan1-2027.md | ingest |
+| 2027-01-02 | wiki/finance/vanguard-all-world-etf-year-end-slide-fed-2027-hikes-oil-ai-ad-hoc-news-jan1-2027.md | ingest |
+| 2027-01-02 | wiki/learning/l-and-d-strategy-skills-to-business-goals-diagnose-before-training-edutechbuddy.md | ingest |
+| 2027-01-02 | daily-update/2027-01/2027-01-02-6.md | newsletter |
