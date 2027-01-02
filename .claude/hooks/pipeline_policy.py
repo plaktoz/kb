@@ -36,6 +36,7 @@ NOT_ADDABLE = ("data/investments.md", "skills-lock.json", ".obsidian", ".git", "
 NOTIFY = "~/.claude/channels/telegram/notify.sh"
 
 OPAQUE = "\x01"  # a value the policy cannot know, such as the output of a command
+LOOP = "\x02"    # a loop variable over a literal word list: every word is checked as a path
 SKILL_SCRIPT = re.compile(r"^\.claude/skills/kb-[a-z0-9-]+/scripts/[A-Za-z0-9_]+\.py$")
 BRANCH = re.compile(r"^(?:daily|issue|fix|feat|chore)/[A-Za-z0-9._-]+$")
 SECRET = re.compile(r"(?:^|/)\.env(?:$|\.)|\.ssh|\.aws|\.gnupg|\.netrc|id_rsa|credentials|\.claude/channels|\.claude\.json")
@@ -90,6 +91,12 @@ class Policy:
 
     def write_target(self, text):
         if text == "/dev/null":
+            return
+        if LOOP in text:
+            # a loop variable carries every word its list can produce, so each one is checked as a path
+            head, _, values = text.partition(LOOP)
+            for value in values.split("\n"):
+                self.write_target(head + value)
             return
         if not self.can_write(self.resolve(text)):
             raise Unknown(f"not a pipeline output path: {text}")
@@ -216,7 +223,9 @@ class Policy:
         if tokens[:1] == ["for"]:
             if len(tokens) < 4 or tokens[2] != "in":
                 raise Unknown("for loop")
-            self.vars[tokens[1]] = OPAQUE
+            words = tokens[3:]
+            values = self.loop_values(words)
+            self.vars[tokens[1]] = LOOP + "\n".join(values) if values is not None else OPAQUE
             return
         args, targets, i = [], [], 0
         while i < len(tokens):
@@ -294,6 +303,39 @@ class Policy:
             raise Unknown("sed -i without a file")
         for f in files:
             self.write_target(f)
+
+    def loop_values(self, words):
+        """Values a for-loop variable can take, or None when the list cannot be known. A glob is represented by
+        its folder plus a marker, so it is checked as "some name inside that folder": it passes only when the
+        folder itself is a pipeline output folder, and it can never be a protected file."""
+        values = []
+        for w in words:
+            if OPAQUE in w or "$" in w or "`" in w:
+                return None
+            if any(ch in w for ch in "*?["):
+                folder, _, pattern = w.rpartition("/")
+                if "*" in folder or "?" in folder or "[" in folder or not folder:
+                    return None
+                if not self.can_write(self.resolve(folder + "/_")):
+                    return None
+                values.append(folder + "/_")
+            else:
+                values.append(w)
+        return values
+
+    def do_read(self, args):
+        names = [a for a in args if not a.startswith("-")]
+        if any(a.startswith("-") and a not in ("-r", "-d") for a in args):
+            raise Unknown("read flag not in the policy")
+        for name in names[1:] if "-d" in args else names:
+            self.vars[name] = OPAQUE
+
+    def do_xargs(self, args):
+        """xargs runs another program, so that program has to pass the same checks with unknown arguments."""
+        rest = [a for a in args if a not in ("-r", "-0", "-n1", "-P1")]
+        if not rest or rest[0].startswith("-") or rest[0] not in READ_ONLY - {"find", "sed", "awk"}:
+            raise Unknown("xargs runs a program that can write")
+        self.read_only(rest[0], rest[1:])
 
     def do_cd(self, args):
         if len(args) != 1:

@@ -295,6 +295,8 @@ log(`Found ${files.length} file(s) to ingest from ${sourceDir}. Running ${batche
 const skillContent = SKILL_CONTENT
 const catContent = CATEGORIES_CONTENT
 
+const toolRules = "Tool rules: this may run unattended, where a refused call cannot be approved. Write and change vault files with the Write and Edit tools, not shell redirects or inline Python (python3 - and python3 -c are refused). Put scratch or staging files under .scratch/, never /tmp. Run only committed scripts under .claude/skills/*/scripts/ for logic, and read-only shell commands to inspect files. If a call is refused, do not retry it another way; use the Write or Edit tool for the file."
+
 const moveInstruction = stragglerMode
   ? '- Files are already in raw/processed/ — do NOT move them. Just write the wiki note.'
   : '- Still move each source file from raw/ to raw/processed/ after processing it (this remains your responsibility).'
@@ -304,7 +306,7 @@ phase('Ingest')
 const results = await parallel(
   batches.map((batch, i) => () =>
     agent(
-      `You are a PKM ingest agent. Process these ${batch.length} raw file(s) from the ${sourceDir} directory:\n${batch.join('\n')}\n\nFollow these per-file instructions exactly:\n${skillContent}\n\nWiki categories reference:\n${catContent}\n\nIMPORTANT overrides for parallel mode:\n- Do NOT write to kbm.log.md or run kb_log.py — return log rows as structured output instead.\n${moveInstruction}\n- Return one log_row per processed file: date (YYYY-MM-DD, today's date), filename (the full relative path of the wiki note created, e.g. "wiki/<category>/note-slug.md"), activity ("ingest").`,
+      `You are a PKM ingest agent. Process these ${batch.length} raw file(s) from the ${sourceDir} directory:\n${batch.join('\n')}\n\n${toolRules}\n\nFollow these per-file instructions exactly:\n${skillContent}\n\nWiki categories reference:\n${catContent}\n\nIMPORTANT overrides for parallel mode:\n- Do NOT write to kbm.log.md or run kb_log.py — return log rows as structured output instead.\n${moveInstruction}\n- Return one log_row per processed file: date (YYYY-MM-DD, today's date), filename (the full relative path of the wiki note created, e.g. "wiki/<category>/note-slug.md"), activity ("ingest").`,
       { label: `ingest-batch-${i + 1}`, schema: WORKER_SCHEMA }
     )
   )
