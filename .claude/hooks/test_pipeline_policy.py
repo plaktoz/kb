@@ -99,6 +99,10 @@ class BashAllowed(PolicyCase):
             "git status --porcelain wiki/ raw/url/", "git log --oneline -3", "find raw -name '*.md' | wc -l",
         )
 
+    def test_sed_and_awk_that_only_print(self):
+        self.allowed("sed -n '1,40p' .claude/skills/kb-x/SKILL.md", "sed -E 's/^a: //' wiki/technology/a.md | head -3",
+                     "sed -n '/Step 4/,$p' raw/a.md | head -150", "awk '{print $1}' raw/a.md")
+
     def test_stderr_redirects_are_fine(self):
         self.allowed("ls raw 2>/dev/null", "ls raw 2>&1 | head -3", "git fetch origin main >/dev/null 2>&1")
 
@@ -132,6 +136,11 @@ class BashNoAnswer(PolicyCase):
                        "git checkout -- wiki/", "git checkout feature", "git commit --amend", "git push origin main",
                        "git push origin HEAD:main", "git rebase -i main", "git stash", "git config user.email x",
                        "gh api -X DELETE repos/x/y", "gh repo delete x", "gh pr merge 1 --admin")
+
+    def test_sed_and_awk_that_write_or_run(self):
+        self.no_answer("sed -i 's/a/b/' wiki/technology/a.md", "sed -i.bak 's/a/b/' raw/a.md", "sed --in-place s/a/b/ raw/a.md",
+                       "sed 's/a/b/w wiki/x.md' raw/a.md", "sed -n '1e rm -rf x' raw/a.md",
+                       "awk 'BEGIN{system(\"rm -rf x\")}'", "awk '{print > \"wiki/x.md\"}' raw/a.md")
 
     def test_rm_is_narrow(self):
         self.no_answer("rm -rf wiki", "rm raw/a.md", "rm -rf raw/url", "rm -rf /", "rm -f ../x", "rm -rf .scratch/../wiki")

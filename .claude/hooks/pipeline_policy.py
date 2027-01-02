@@ -47,7 +47,7 @@ ASSIGN = re.compile(r"^[A-Za-z_]\w*=")
 KEYWORDS = {"do", "then", "else", "elif", "fi", "done", "while", "until", "if", "!"}
 READ_ONLY = {"ls", "cat", "head", "tail", "wc", "grep", "egrep", "rg", "sort", "uniq", "cut", "tr", "echo",
              "printf", "date", "pwd", "true", "false", "test", "[", "[[", "basename", "dirname", "stat",
-             "diff", "jq", "file", "realpath", "which", "sleep", "find"}
+             "diff", "jq", "file", "realpath", "which", "sleep", "find", "sed", "awk"}
 GIT_READ = {"status", "diff", "log", "show", "rev-parse", "symbolic-ref", "ls-files", "describe", "blame",
             "cat-file", "shortlog", "fetch"}
 GH_ALLOWED = {"pr": {"create", "view", "list", "checks", "diff", "status", "merge", "comment"},
@@ -271,6 +271,12 @@ class Policy:
                   "sort": {"-o", "--output"}, "date": {"-s", "--set"}}.get(prog, set())
         if banned & set(args) or (prog == "sort" and any(a.startswith("-o") for a in args)):
             raise Unknown(f"{prog} flag writes")
+        if prog == "sed" and any(a.startswith("--in-place") or re.match(r"-[A-Za-z]*i", a) for a in args):
+            raise Unknown("sed -i writes files")
+        if prog == "sed" and any(re.search(r"(?:^|[;{}\s\d,$/])[we]\b", a) for a in args if not a.startswith("-")):
+            raise Unknown("sed script writes a file or runs a command")
+        if prog == "awk" and any(re.search(r"system\s*\(|getline|print[^|>]*[>|]", a) for a in args):
+            raise Unknown("awk script writes or runs a command")
 
     def do_cd(self, args):
         if len(args) != 1:
