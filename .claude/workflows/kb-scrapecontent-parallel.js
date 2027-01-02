@@ -20,6 +20,7 @@ const ROW_SCHEMA = {
   required: ['filename', 'activity'],
 }
 
+const TOOL_RULES = "Tool rules: this may run unattended, where a refused call cannot be approved. Write and change vault files with the Write and Edit tools, not shell redirects or inline Python (python3 - and python3 -c are refused). Put scratch or staging files under .scratch/, never /tmp. Run only committed scripts under .claude/skills/*/scripts/ for logic, and read-only shell commands to inspect files. If a call is refused, do not retry it another way; use the Write or Edit tool for the file."
 const FILE_RULES = `Save to raw/YYYY-MM-DD-slug.md where YYYY-MM-DD is the article's own publication date
 (from the metadata, the URL path, or the text; if none is reliable, use today's date, {date} — never guess)
 and slug is the article title in lowercase kebab-case. If that filename already exists for a different
@@ -69,6 +70,7 @@ ${FALLBACK}`
     IDEMPOTENT.replaceAll('{url}', item.url),
     source,
     FILE_RULES.replaceAll('{url}', item.url).replaceAll('{date}', date),
+    TOOL_RULES,
     'Return filename (just the basename, e.g. 2026-09-28-some-title.md) for a save, or for a failure the URL; activity; and reason.',
   ].filter(Boolean).join('\n\n')
 }

@@ -119,6 +119,23 @@ class BashAllowed(PolicyCase):
         self.allowed("git mv raw/a.md raw/processed/a.md", "git check-ignore -v .scratch/x")
         self.no_answer("git mv wiki/a.md data/a.md", "git mv raw/a.md")
 
+    def test_read_xargs_and_loop_variables(self):
+        self.allowed("while read -r f; do echo $f; done < /dev/null", "ls wiki | xargs head -3", "xargs -0 grep -l x",
+                     "for f in a.md b.md; do echo x > raw/$f; done", "for f in raw/*.md; do mv $f raw/processed/; done",
+                     "for f in raw/*.md; do grep -m1 source_url $f; done", "for f in wiki/a.md; do echo x >> $f; done")
+
+    def test_loop_variables_cannot_reach_protected_paths(self):
+        self.no_answer("for f in a.md ../data/investments.md; do echo x > raw/$f; done",
+                       "for f in data/investments.md; do echo x > $f; done", "for f in data/*.md; do echo x > $f; done",
+                       "for f in */*.md; do echo x > $f; done", "for f in $(ls data); do echo x > $f; done",
+                       "xargs rm", "xargs sed -i s/a/b/", "ls | xargs bash -c x", "xargs -I{} sh -c x")
+
+    def test_glob_checks_its_folder_not_a_literal_name(self):
+        self.allowed("for f in raw/*.md; do mv $f raw/processed/; done")
+        self.no_answer("for f in data/*.md; do echo x > $f; done", "for f in */*.md; do echo x > $f; done",
+                       "for f in raw/*.md data/investments.md; do echo x > $f; done",
+                       "for f in ../*.md; do echo x > $f; done")
+
     def test_sed_and_awk_that_only_print(self):
         self.allowed("sed -n '1,40p' .claude/skills/kb-x/SKILL.md", "sed -E 's/^a: //' wiki/technology/a.md | head -3",
                      "sed -n '/Step 4/,$p' raw/a.md | head -150", "awk '{print $1}' raw/a.md")
