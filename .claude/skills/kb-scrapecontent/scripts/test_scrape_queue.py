@@ -1,10 +1,12 @@
 import json
+import os
 import subprocess
 import sys
 import tempfile
 import threading
 import time
 import unittest
+from unittest import mock
 from datetime import timedelta
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -148,6 +150,19 @@ class VaultTest(unittest.TestCase):
             "- **New**: fresh\n  URL: https://example.com/new).\n"
             "- **Dup**: again\n  URL: https://example.com/new\n")
         (self.root / "raw" / "url" / "done.processed.md").write_text("https://example.com/ignored\n")
+
+    def test_kb_max_urls_caps_the_queue_and_rejects_bad_values(self):
+        urls = ["https://a.test/1", "https://a.test/2", "https://a.test/3"]
+        with mock.patch.dict(os.environ, {}, clear=False):
+            os.environ.pop("KB_MAX_URLS", None)
+            self.assertEqual(sq.cap_urls(urls), urls)
+        with mock.patch.dict(os.environ, {"KB_MAX_URLS": "2"}):
+            self.assertEqual(sq.cap_urls(urls), urls[:2])
+        with mock.patch.dict(os.environ, {"KB_MAX_URLS": "9"}):
+            self.assertEqual(sq.cap_urls(urls), urls)
+        for bad in ("0", "-1", "two", "1.5"):
+            with mock.patch.dict(os.environ, {"KB_MAX_URLS": bad}), self.assertRaises(SystemExit):
+                sq.cap_urls(urls)
 
     def test_free_name_never_reuses_an_existing_file(self):
         # raw/processed/2026-09-01-old.md exists (from setUp), so that name is taken
