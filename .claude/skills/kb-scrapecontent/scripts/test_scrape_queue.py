@@ -149,6 +149,22 @@ class VaultTest(unittest.TestCase):
             "- **Dup**: again\n  URL: https://example.com/new\n")
         (self.root / "raw" / "url" / "done.processed.md").write_text("https://example.com/ignored\n")
 
+    def test_free_name_never_reuses_an_existing_file(self):
+        # raw/processed/2026-09-01-old.md exists (from setUp), so that name is taken
+        self.assertEqual(sq.free_name(self.root, "2026-09-01-new-title.md"), "2026-09-01-new-title.md")
+        self.assertEqual(sq.free_name(self.root, "2026-09-01-old.md"), "2026-09-01-old-2.md")
+        (self.root / "raw" / "2026-09-01-old-2.md").write_text("x")
+        (self.root / "raw" / "archived").mkdir()
+        (self.root / "raw" / "archived" / "2026-09-01-old-3.md").write_text("x")
+        self.assertEqual(sq.free_name(self.root, "2026-09-01-old.md"), "2026-09-01-old-4.md")
+
+    def test_free_name_cli_prints_a_bare_name(self):
+        out = subprocess.run([sys.executable, str(SCRIPT), "free-name", "2026-09-01-old.md"], cwd=self.root,
+                             capture_output=True, text=True, check=True)
+        self.assertEqual(out.stdout.strip(), "2026-09-01-old-2.md")
+        bad = subprocess.run([sys.executable, str(SCRIPT), "free-name", "../x.md"], cwd=self.root, capture_output=True, text=True)
+        self.assertNotEqual(bad.returncode, 0)
+
     def test_pending_urls_skip_processed_files_and_dedupe(self):
         files, urls = sq.pending_urls(self.root)
         self.assertEqual(files, ["raw/url/2026-10-01-news-aggregation.md"])
