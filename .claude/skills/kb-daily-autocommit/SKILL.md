@@ -106,3 +106,7 @@ EOF
 ```
 
 Print the PR URL once created.
+
+## Scratch files
+
+Put temporary files (commit messages, PR bodies, lists of URLs or links) under `.scratch/`, never `/tmp`. The headless policy refuses writes to `/tmp`, and `.scratch/` is git-ignored.
