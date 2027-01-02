@@ -480,7 +480,7 @@ class Policy:
                 else:
                     raise Unknown("commit flag not in the policy")
         elif sub == "push":
-            names = [a for a in rest if a not in ("-u", "--set-upstream")]
+            names = [a for a in rest if a not in ("-u", "--set-upstream", "-q", "--quiet")]
             if len(names) != 2 or names[0] != "origin" or not BRANCH.match(names[1]):
                 raise Unknown("push target not in the policy")
         elif sub == "pull":
