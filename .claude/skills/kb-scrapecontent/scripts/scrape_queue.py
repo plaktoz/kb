@@ -27,6 +27,8 @@ Run from the vault root. Standard library only.
 """
 import hashlib
 import json
+import logging
+import os
 import re
 import sys
 import tempfile
@@ -40,6 +42,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import parse_qsl, urlencode, urlsplit
 
+log = logging.getLogger("scrape_queue")
 TIMEOUT_S = 10
 DEADLINE_S = 20
 SLOTS = 32
@@ -258,6 +261,14 @@ def _fetch(url):
 
 
 def probe_one(url, outdir):
+    p = _probe(url, outdir)
+    level = logging.INFO if p.verdict == "ok" else logging.WARNING
+    log.log(level, "probe %-11s %s (%s)", p.verdict, url, p.reason)
+    return p
+
+
+def _probe(url, outdir):
+    started = time.monotonic()
     try:
         status, html, ctype = _fetch(url)
     except TimeoutError:
@@ -268,6 +279,8 @@ def probe_one(url, outdir):
         return Probe(url, "unreachable", f"connection failed: {e.reason}")
     except Exception as e:
         return Probe(url, "unreachable", f"fetch error: {type(e).__name__}: {e}")
+    log.debug("fetched %s: http %s, %s, %d chars of html in %.1fs", url, status, ctype or "no content-type",
+              len(html), time.monotonic() - started)
     if "pdf" in ctype.lower():
         return Probe(url, "thin", "pdf, not html", status)
     verdict, reason, d = classify(url, status, html)
@@ -277,6 +290,7 @@ def probe_one(url, outdir):
         head = f"url: {url}\ntitle: {p.title}\nauthor: {p.author}\npublished: {p.published}\n\n"
         path.write_text(head + d["text"][:MAX_TEXT_CHARS])
         p.text_path = str(path)
+        log.debug("saved article text to %s", path)
     return p
 
 
@@ -302,10 +316,19 @@ def probe_all(urls, outdir=None):
 
     for u in urls:
         threading.Thread(target=run, args=(u,), daemon=True).start()
-    end = time.monotonic() + DEADLINE_S * -(-len(urls) // SLOTS)
+    budget = DEADLINE_S * -(-len(urls) // SLOTS)
+    log.info("probing %d URL(s), %d at a time, %ds for the batch, text saved under %s",
+             len(urls), SLOTS, budget, outdir)
+    end = time.monotonic() + budget
     while len(results) < len(urls) and time.monotonic() < end:
         time.sleep(0.1)
-    return [results.get(u) or Probe(u, "unreachable", f"probe exceeded {DEADLINE_S}s") for u in urls]
+    late = [u for u in urls if u not in results]
+    for u in late:
+        log.warning("probe exceeded the %ds batch deadline: %s", budget, u)
+    out = [results.get(u) or Probe(u, "unreachable", f"probe exceeded {DEADLINE_S}s") for u in urls]
+    counts = {v: sum(p.verdict == v for p in out) for v in sorted({p.verdict for p in out})}
+    log.info("probe done: %s", ", ".join(f"{n} {v}" for v, n in counts.items()) or "no URLs")
+    return out
 
 
 def canon(url):
@@ -374,9 +397,13 @@ def auto_blocked(root, today=None):
             # A dead link says nothing about the site, only about that one URL.
             if not DEAD_REASON_RE.search(file[m.end():]):
                 fail_days.setdefault(domain(m.group(0)), []).append(day)
-    return {d: {"reason": f"{len(days)} consecutive failed scrapes, last {days[-1]}", "since": str(days[0])}
-            for d, days in fail_days.items()
-            if len(days) >= BLOCK_STREAK and (today - days[-1]).days <= BLOCK_DAYS}
+    blocked = {d: {"reason": f"{len(days)} consecutive failed scrapes, last {days[-1]}", "since": str(days[0])}
+               for d, days in fail_days.items()
+               if len(days) >= BLOCK_STREAK and (today - days[-1]).days <= BLOCK_DAYS}
+    for d, days in fail_days.items():
+        if d not in blocked:
+            log.debug("domain %s not auto-blocked: %d failure(s), last %s", d, len(days), days[-1])
+    return blocked
 
 
 def read_blocklist(root):
@@ -400,6 +427,12 @@ def regenerate_blocklist(root, today=None):
     (root / BLOCKLIST).parent.mkdir(exist_ok=True)
     (root / BLOCKLIST).write_text(BLOCKLIST_HEADER + "".join(line + "\n" for line in lines))
     added = sorted({r["domain"] for r in auto} - {r["domain"] for r in old if r["source"] == "auto"})
+    dropped = sorted({r["domain"] for r in old if r["source"] == "auto"} - {r["domain"] for r in auto})
+    for d in added:
+        log.warning("auto-blocked domain: %s", d)
+    for d in dropped:
+        log.info("auto-block lifted for domain: %s", d)
+    log.info("blocklist: wrote %s with %d manual and %d auto row(s)", BLOCKLIST, len(manual), len(auto))
     return [{k: r[k] for k in ("domain", "source", "reason", "since")} for r in rows], added
 
 
@@ -409,18 +442,24 @@ def seen(root, urls):
     blocked = {r["domain"] for r in read_blocklist(root)}
     urls = find_urls(" ".join(urls))
     rest = [u for u in urls if canon(u) not in in_vault and canon(u) not in logged]
-    return {
+    out = {
         "inVault": [u for u in urls if canon(u) in in_vault],
         "failedBefore": [u for u in urls if canon(u) not in in_vault and canon(u) in logged],
         "blockedDomain": [u for u in rest if is_blocked(u, blocked)],
         "fresh": [u for u in rest if not is_blocked(u, blocked)],
     }
+    log.info("seen: %d URL(s) -> %s", len(urls), ", ".join(f"{len(v)} {k}" for k, v in out.items()))
+    return out
 
 
 def discover(root, outdir):
     source_files, urls = pending_urls(root)
+    log.info("discover: %d pending URL file(s) in raw/url/ hold %d URL(s)", len(source_files), len(urls))
+    for f in source_files:
+        log.debug("pending URL file: %s", f)
     seen = scraped_urls(root)
     fresh = [u for u in urls if canon(u) not in seen]
+    log.info("discover: %d already scraped, %d to probe", len(urls) - len(fresh), len(fresh))
     probes = probe_all(fresh, outdir)
     return {
         "date": date.today().isoformat(),
@@ -431,27 +470,41 @@ def discover(root, outdir):
 
 
 def finalize(root, queue, rows):
-    log = root / "kbm.log.md"
+    logfile = root / "kbm.log.md"
     today = date.today().isoformat()
-    existing = set(log.read_text().splitlines())
+    log.info("finalize: %d log row(s) from the run, %d source file(s) to archive", len(rows), len(queue["sourceFiles"]))
+    existing = set(logfile.read_text().splitlines())
     lines = [f"| {today} | {CELL_BREAK_RE.sub('/', r['filename'])} | {r['activity']} |" for r in rows]
     for src in queue["sourceFiles"]:
         path = root / src
         done = path.with_name(path.name[: -len(".md")] + ".processed.md")
         if path.exists():
             path.rename(done)
+            log.info("archived %s -> %s", src, done.name)
+        else:
+            log.warning("source file already gone, logging the archive anyway: %s", src)
         lines.append(f"| {today} | {done.name} | archive |")
     new = [line for line in lines if line not in existing]
     if new:
-        text = log.read_text()
-        log.write_text(text + ("" if text.endswith("\n") else "\n") + "\n".join(new) + "\n")
+        text = logfile.read_text()
+        logfile.write_text(text + ("" if text.endswith("\n") else "\n") + "\n".join(new) + "\n")
+    log.info("finalize: appended %d row(s), %d already in kbm.log.md", len(new), len(lines) - len(new))
     _, added = regenerate_blocklist(root)
     return {"appended": len(new), "skipped_existing": len(lines) - len(new), "blockedDomains": added}
 
 
+def configure_logging():
+    """Progress goes to stderr, so stdout stays the JSON the skills parse. KB_LOG_LEVEL=DEBUG shows every fetch."""
+    level = getattr(logging, os.environ.get("KB_LOG_LEVEL", "").upper(), None)
+    logging.basicConfig(level=level if isinstance(level, int) else logging.INFO, stream=sys.stderr,
+                        format="%(asctime)s %(levelname)s [%(name)s] %(message)s", datefmt="%H:%M:%S")
+
+
 def main(argv):
+    configure_logging()
     cmd, args = (argv[0], argv[1:]) if argv else ("", [])
     root = Path.cwd()
+    log.debug("command %r, %d arg(s), root %s", cmd, len(args), root)
     if cmd == "probe" and args:
         out = [asdict(p) for p in probe_all(args)]
     elif cmd == "discover":

@@ -23,6 +23,8 @@ rewrites an existing row, so every command is safe to rerun.
 Run from the vault root. Standard library only.
 """
 import json
+import logging
+import os
 import re
 import subprocess
 import sys
@@ -30,6 +32,7 @@ from datetime import date, timedelta
 from pathlib import Path
 from typing import NamedTuple
 
+log = logging.getLogger("kb_log")
 LOG = Path("kbm.log.md")
 HEADER = "| Date | File | Activity |"
 ACTIVITIES = (
@@ -115,29 +118,42 @@ def insert_lines(text, new):
 
 
 def append(root, rows):
-    log = root / LOG
-    text = log.read_text() if log.exists() else "# KBM Activity Log\n"
+    path = root / LOG
+    text = path.read_text() if path.exists() else "# KBM Activity Log\n"
     existing = {line.strip() for line in text.splitlines()}
     new = [line for line in dict.fromkeys(render(rows)) if line not in existing]
+    for line in new:
+        log.debug("new row: %s", line)
     if new:
-        log.write_text(insert_lines(text, new))
+        path.write_text(insert_lines(text, new))
+        log.info("appended %d row(s) to %s", len(new), LOG)
+    else:
+        log.info("nothing to append: all %d row(s) already in %s", len(rows), LOG)
     return {"appended": len(new), "skipped_existing": len(rows) - len(new)}
 
 
 def rows(root, activities=None, since=None, until=None):
     wiki = Wiki(root)
     latest = {}
+    scanned = kept = 0
     for row in parse((root / LOG).read_text(errors="replace")):
+        scanned += 1
         if activities and row.activity not in activities:
             continue
         if (since or until) and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", row.date):
+            log.debug("skipped row without a valid date: %s | %s", row.date, row.file)
             continue
         if (since and row.date < since) or (until and row.date > until):
             continue
+        kept += 1
         path = wiki.resolve(row.file)
         key = path or row.file
         latest.pop(key, None)
         latest[key] = {**row._asdict(), "path": path}
+        if not path:
+            log.debug("row names no live wiki note, keyed by File cell: %s", row.file)
+    log.info("rows: %d log row(s) read, %d matched filters, %d distinct after keeping the latest per note",
+             scanned, kept, len(latest))
     return list(latest.values())
 
 
@@ -158,25 +174,34 @@ def ingest_date(root, path):
 
 
 def reconcile(root, dry_run=False):
-    log = root / LOG
-    lines = log.read_text().splitlines()
+    path = root / LOG
+    lines = path.read_text().splitlines()
     table = [i for i, line in enumerate(lines) if line.startswith("|")]
     inside = range(table[0], table[-1] + 1) if table else range(0)
     blank = {i for i in inside if not lines[i].strip()}
     kept = [line for i, line in enumerate(lines) if i not in blank]
+    log.info("reconcile: %d log line(s), %d blank line(s) inside the table", len(lines), len(blank))
 
     wiki = Wiki(root)
     logged = parse("\n".join(kept))
     resolved = {wiki.resolve(r.file) for r in logged if r.activity in INGESTS}
+    log.info("reconcile: %d live wiki note(s), %d logged ingest row(s) name a live note",
+             len(wiki.live), len(resolved))
     today = date.today().isoformat()
-    unlogged = [{"date": ingest_date(root, path) or today, "file": path, "activity": "ingest"}
-                for path in wiki.live if path not in resolved]
+    unlogged = [{"date": ingest_date(root, p) or today, "file": p, "activity": "ingest"}
+                for p in wiki.live if p not in resolved]
+    for item in unlogged:
+        log.debug("no ingest row for %s, dated %s", item["file"], item["date"])
     missing = [{"date": r.date, "file": r.file} for r in logged
                if r.activity == "ingest" and wiki.resolve(r.file) is None]
+    for item in missing:
+        log.warning("ingest row names a note that no longer exists: %s | %s", item["date"], item["file"])
 
     new = render(unlogged)
     if not dry_run and (blank or new):
-        log.write_text(insert_lines("\n".join(kept) + "\n", new))
+        path.write_text(insert_lines("\n".join(kept) + "\n", new))
+    log.info("reconcile: %d ingest row(s) %s, %d missing%s", len(new),
+             "would be appended" if dry_run else "appended", len(missing), " (dry run, log unchanged)" if dry_run else "")
     return {"dry_run": dry_run, "blank_lines_removed": len(blank), "ingest_rows_appended": len(new),
             "missing_count": len(missing), "missing": missing}
 
@@ -190,9 +215,18 @@ def _flag(args, name):
     return args[i]
 
 
+def configure_logging():
+    """Progress goes to stderr, so stdout stays the JSON the skills parse. KB_LOG_LEVEL=DEBUG shows every row."""
+    level = getattr(logging, os.environ.get("KB_LOG_LEVEL", "").upper(), None)
+    logging.basicConfig(level=level if isinstance(level, int) else logging.INFO, stream=sys.stderr,
+                        format="%(asctime)s %(levelname)s [%(name)s] %(message)s", datefmt="%H:%M:%S")
+
+
 def main(argv):
+    configure_logging()
     cmd, args = (argv[0], argv[1:]) if argv else ("", [])
     root = Path.cwd()
+    log.debug("command %r, args %r, root %s", cmd, args, root)
     if cmd == "append" and args[:1] == ["--rows"] and len(args) == 2:
         source = sys.stdin.read() if args[1] == "-" else Path(args[1]).read_text()
         out = append(root, json.loads(source))
