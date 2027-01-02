@@ -191,6 +191,12 @@ class BashAllowed(PolicyCase):
         self.no_answer("/bin/rm -rf x", "/tmp/evil", "git branch -D daily/x", "git branch newname", "git add -A .claude",
                        "git add -A data/investments.md", "git add -A .claude/settings.json")
 
+    def test_sed_script_is_checked_but_file_names_are_not(self):
+        self.allowed("sed -n 559,580p /x/tool-results/toolu_bdrk_01JoWDsKnjV4i9YAbtv9eoef.txt | cut -c1-600",
+                     "sed -n 9p /x/e/w/ewe.txt", "sed -n 1p raw/weekly.md raw/e.md", "sed -e 1p -e 3p raw/a.md")
+        self.no_answer("sed -n '1w raw/a.md' raw/b.md", "sed -n '1e rm -rf x' raw/b.md", "sed -e 1p -e '2w raw/a.md' raw/b.md",
+                       "sed --expression='1w out' raw/b.md", "sed 'w raw/a.md' raw/b.md")
+
     def test_sed_and_awk_that_only_print(self):
         self.allowed("sed -n '1,40p' .claude/skills/kb-x/SKILL.md", "sed -E 's/^a: //' wiki/technology/a.md | head -3",
                      "sed -n '/Step 4/,$p' raw/a.md | head -150", "awk '{print $1}' raw/a.md")

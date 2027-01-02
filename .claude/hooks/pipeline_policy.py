@@ -309,12 +309,35 @@ class Policy:
                   "sort": {"-o", "--output"}, "date": {"-s", "--set"}}.get(prog, set())
         if banned & set(args) or (prog == "sort" and any(a.startswith("-o") for a in args)):
             raise Unknown(f"{prog} flag writes")
-        if prog == "sed" and any(re.search(r"(?:^|[;{}\s\d,$/])[we]\b", a) for a in args if not a.startswith("-")):
+        if prog == "sed" and any(re.search(r"(?:^|[;{}\s\d,$/])[we]\b", script) for script in self.sed_scripts(args)):
             raise Unknown("sed script writes a file or runs a command")
         if prog == "sed" and any(a.startswith("--in-place") or re.match(r"-[A-Za-z]*i", a) for a in args):
             self.sed_in_place(args)
         if prog == "awk" and any(re.search(r"system\s*\(|getline|\bprintf?\b[^;}]*?(?<![<>=!])>|\bprintf?\b[^;}]*?\|", a) for a in args):
             raise Unknown("awk script writes or runs a command")
+
+    @staticmethod
+    def sed_scripts(args):
+        """The sed script text: each -e/--expression value, or else the first argument that is not a flag. File
+        operands are not scripts, so a path such as .../tool-results/... is never read as sed commands."""
+        scripts, i, explicit = [], 0, False
+        while i < len(args):
+            a = args[i]
+            if a in ("-e", "--expression") and i + 1 < len(args):
+                scripts.append(args[i + 1])
+                explicit = True
+                i += 2
+            elif a.startswith("--expression="):
+                scripts.append(a.split("=", 1)[1])
+                explicit = True
+                i += 1
+            else:
+                i += 1
+        if not explicit:
+            first = next((a for a in args if not a.startswith("-")), None)
+            if first is not None:
+                scripts.append(first)
+        return scripts
 
     def sed_in_place(self, args):
         """sed -i edits its files, so each one must be a pipeline output, like any other write."""
