@@ -23,8 +23,9 @@ const ROW_SCHEMA = {
 const TOOL_RULES = "Tool rules: this may run unattended, where a refused call cannot be approved. Write and change vault files with the Write and Edit tools, not shell redirects or inline Python (python3 - and python3 -c are refused). Put scratch or staging files under .scratch/, never /tmp. Run only committed scripts under .claude/skills/*/scripts/ for logic, and read-only shell commands to inspect files. When a tool result is too large and was saved to a file, list its results with python3 .claude/skills/kb-newsagent-parallel/scripts/tool_result.py urls FILE (or slice FILE START LENGTH), or read it with the Read tool or grep -n. Never write inline Python for this. If a call is refused, do not retry it another way; use the Write or Edit tool for the file."
 const FILE_RULES = `Save to raw/YYYY-MM-DD-slug.md where YYYY-MM-DD is the article's own publication date
 (from the metadata, the URL path, or the text; if none is reliable, use today's date, {date} — never guess)
-and slug is the article title in lowercase kebab-case. If that filename already exists in raw/ or raw/processed/
-(for any URL, including this one), append -2, -3, and so on. Never overwrite or edit an existing file. File format:
+and slug is the article title in lowercase kebab-case. Get the final filename with
+python3 .claude/skills/kb-scrapecontent/scripts/scrape_queue.py free-name <that filename>; it prints the name, or -2, -3, ... when the name is
+already used in raw/, raw/processed/ or raw/archived/. Save under the printed name. Never overwrite or edit an existing file. File format:
 
 ---
 source_url: {url}

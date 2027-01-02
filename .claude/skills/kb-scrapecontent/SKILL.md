@@ -34,7 +34,8 @@ Do not try WebFetch, curl, other MCP scrapers, search engines or archive sites f
 Save each article to `raw/YYYY-MM-DD-slug.md` where:
 
 - `YYYY-MM-DD` is the article's own publication date (the probe's `published`, the URL path, or the text). If no reliable date exists, use today's date. Never guess.
-- `slug` is the article title converted to lowercase kebab-case. If that file already exists for a different URL, append `-2`.
+- `slug` is the article title converted to lowercase kebab-case.
+- Get the final name with `python3 .claude/skills/kb-scrapecontent/scripts/scrape_queue.py free-name YYYY-MM-DD-slug.md`. It prints the name, or `-2`, `-3`, … when the name is already used in `raw/`, `raw/processed/` or `raw/archived/`. Save under the printed name, and never overwrite or edit an existing file.
 
 ```md
 ---

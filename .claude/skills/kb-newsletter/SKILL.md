@@ -17,6 +17,14 @@ python3 .claude/skills/kb-log-rebuild/scripts/kb_log.py rows --activity ingest -
 
 Each entry's `path` is the wiki note it resolved to. Read the frontmatter and content of every entry with a non-null `path`, and skip entries whose `path` is null (the note was moved or deleted).
 
+**When earlier digests today already cover most of these notes**, list only the notes that no existing digest links yet, with `--not-linked-in`, instead of writing a script to compare them:
+
+```bash
+python3 .claude/skills/kb-log-rebuild/scripts/kb_log.py rows --activity ingest --since YYYY-MM-DD --until YYYY-MM-DD --not-linked-in 'daily-update/YYYY-MM/YYYY-MM-DD*.md'
+```
+
+Use it only when the newsletter is a follow-up digest for the same day. Do not write inline Python or a script in `.scratch/` to do this comparison.
+
 If the list is empty, create the output file with this content and stop:
 
 ```

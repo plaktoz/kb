@@ -13,6 +13,8 @@
                                          regenerate data/blocked-domains.md; blockedDomains lists
                                          domains auto-blocked by this run
   scrape_queue.py blocklist              regenerate data/blocked-domains.md and print it as JSON
+  scrape_queue.py free-name NAME         print NAME, or NAME-2, NAME-3, ... (before the .md), whichever is the first
+                                         that exists in none of raw/, raw/processed/ and raw/archived/
 
 Probe verdicts: ok (article text saved to text_path), thin, paywall, blocked, unreachable,
 dead (HTTP 404/410). Every URL resolves within TIMEOUT_S, and a whole batch within DEADLINE_S
@@ -436,6 +438,20 @@ def regenerate_blocklist(root, today=None):
     return [{k: r[k] for k in ("domain", "source", "reason", "since")} for r in rows], added
 
 
+def free_name(root, name):
+    """NAME if no file of that name exists in raw/, raw/processed/ or raw/archived/; else the first NAME-2, NAME-3, ...
+    that is free. An existing file is never reused, so a scrape cannot overwrite an archived source."""
+    stem, ext = (name[:-3], ".md") if name.endswith(".md") else (name, "")
+    taken = {f.name for sub in ("raw", "raw/processed", "raw/archived") for f in (root / sub).glob("*.md")}
+    candidate, n = stem + ext, 1
+    while candidate in taken:
+        n += 1
+        candidate = f"{stem}-{n}{ext}"
+    if n > 1:
+        log.warning("%s is taken, using %s", name, candidate)
+    return candidate
+
+
 def seen(root, urls):
     in_vault = scraped_urls(root)
     logged = {canon(u) for u in find_urls((root / "kbm.log.md").read_text(errors="replace"))}
@@ -519,11 +535,13 @@ def main(argv):
         out = seen(root, args)
     elif cmd == "finalize" and len(args) == 2:
         out = finalize(root, json.loads(Path(args[0]).read_text()), json.loads(Path(args[1]).read_text()))
+    elif cmd == "free-name" and len(args) == 1 and "/" not in args[0]:
+        out = free_name(root, args[0])
     elif cmd == "blocklist":
         out = regenerate_blocklist(root)[0]
     else:
         sys.exit(__doc__)
-    print(json.dumps(out, indent=1))
+    print(out if isinstance(out, str) else json.dumps(out, indent=1))
 
 
 if __name__ == "__main__":
