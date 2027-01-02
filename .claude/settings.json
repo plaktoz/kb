@@ -3,8 +3,18 @@
     "allow": [
       "WebFetch(domain:*)",
       "mcp__ide__getDiagnostics",
+      "mcp__tavily__tavily_search",
+      "mcp__tavily__tavily_extract",
+      "mcp__serper-search__google_search",
+      "mcp__serper-search__google_news",
+      "mcp__serper-search__scrape",
+      "mcp__plugin_telegram_telegram__reply",
       "Read(//Users/tianhonglee/**)",
       "Read(//opt/homebrew/**)",
+      "Read(//private/var/folders/h3/64rhc2t552l0ydm5fydqpwh00000gn/T/kb-scrape-*/**)",
+      "Read(//private/tmp/kb-scrape-*/**)",
+      "Read(//tmp/kb-scrape-*/**)",
+      "Edit(raw/url/**)",
       "Skill(update-config)",
       "Skill(claude-api)",
       "Skill(opsx:propose)",
@@ -23,10 +33,30 @@
       "Bash(xargs *)",
       "Bash(echo *)",
       "Bash(date *)",
-      "Bash(mkdir -p *)"
+      "Bash(mkdir -p *)",
+      "Bash(mv raw/*)",
+      "Bash(mv wiki/*)",
+      "Bash(mv daily-update/*)",
+      "Bash(mv weekly-update/*)",
+      "Bash(mv topics/*)",
+      "Bash(mkdir -p raw/*)",
+      "Bash(mkdir -p wiki/*)",
+      "Bash(mkdir -p daily-update/*)",
+      "Bash(mkdir -p weekly-update/*)",
+      "Bash(mkdir -p topics/*)",
+      "Bash(rm -f raw/url/*)",
+      "Bash(rm -f .scratch/*)"
     ],
     "deny": [
       "WebSearch"
     ]
+  },
+  "enabledMcpjsonServers": [
+    "tavily",
+    "serper-search",
+    "telegram-bot"
+  ],
+  "enabledPlugins": {
+    "pstack@pstack-claude": true
   }
 }
