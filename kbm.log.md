@@ -7354,3 +7354,44 @@
 | 2027-01-02 | wiki/learning/scholarships-fellowships-grants-nigerians-january-2027.md | ingest |
 | 2027-01-02 | wiki/finance/smart-investor-weekly-retail-buying-seatrium-lng-siic-environment-buyout-jan2-2027.md | ingest |
 | 2027-01-02 | daily-update/2027-01/2027-01-02-7.md | newsletter |
+| 2027-01-02 | 2027-01-02-news-aggregation-8.md | news-fetch |
+| 2027-01-02 | 2027-01-01-anthropic-to-audit-data-practices-vendor-ties-after-privacy-incidents.md | scrape |
+| 2027-01-02 | 2027-01-01-fcc-grants-second-approval-for-an-orbital-ai-data-center.md | scrape |
+| 2027-01-02 | 2027-01-01-plaud-users-recordings-transcriptions-and-ai-summaries-were-accessed-in-a-recent-breach.md | scrape |
+| 2027-01-02 | https://www.nytimes.com/2027/01/01/magazine/ai-brain-learning-thinking-research.html (Tavily extract rejected nytimes.com ("Domain not supported"); direct probe was blocked by a bot challenge page.) | scrape-failed |
+| 2027-01-02 | 2027-01-01-us-school-group-that-educates-children-using-ai-prepares-to-open-london-branch.md | scrape |
+| 2027-01-02 | 2027-01-01-a-new-book-examines-how-big-tech-is-influencing-the-classroom.md | scrape |
+| 2027-01-02 | 2026-12-31-us-stocks-stumble-to-end-2026-down-for-fourth-straight-day.md | scrape |
+| 2027-01-02 | 2027-01-01-nvidia-is-at-9-3-times-forward-earnings-and-wall-street-is-losing-interest.md | scrape |
+| 2027-01-02 | 2026-12-31-energy-stocks-climb-cruise-lines-and-airlines-sink-as-oil-spikes-on-iran-report.md | scrape |
+| 2027-01-02 | 2026-12-31-ai-saves-workers-time-but-broader-productivity-gains-remain-elusive.md | scrape |
+| 2027-01-02 | 2026-12-31-farewell-to-2026-essential-habits-to-abandon-for-a-more-prosperous-and-balanced-2027.md | scrape |
+| 2027-01-02 | https://www.wesh.com/article/new-year-better-work-life-balance-resetting-work-habits/74817015 (Tavily extract returned only a video-segment teaser (about 3 short sentences about an Ebony Russ interview plus a link), not the article body. The probe had failed with http 451.) | scrape-failed |
+| 2027-01-02 | 2027-01-01-us-study-links-healthy-plant-based-diets-to-lower-disease-risk-even-with-ultra-processed-foods.md | scrape |
+| 2027-01-02 | 2027-01-01-do-you-need-to-add-electrolytes-to-your-water-even-if-you-arent-doing-sweaty-workouts.md | scrape |
+| 2027-01-02 | 2027-01-01-early-life-hardship-and-inherited-genetic-risk-jointly-predict-depression-in-older-adults.md | scrape |
+| 2027-01-02 | 2026-12-26-ctechs-book-review-how-businesses-can-compete-and-cooperate-at-the-same-time.md | scrape |
+| 2027-01-02 | 2026-12-30-i-take-it-back-ai-hasnt-built-my-next-big-business.md | scrape |
+| 2027-01-02 | 2027-01-02-google-gemini-hack-nets-code-from-two-powerful-ai-models.md | scrape |
+| 2027-01-02 | 2027-01-01-snowflake-vs-microsoft-45-data-growth-vs-a-457b-capex-hangover-the-safe-giant-might-crack-first.md | scrape |
+| 2027-01-02 | 2027-01-01-ibm-to-participate-in-california-quantum-fast-challenge-grant-with-ucla-and-usc.md | scrape |
+| 2027-01-02 | 2027-01-02-news-aggregation-8.processed.md | archive |
+| 2027-01-02 | wiki/strategy/co-opetition-brandenburger-nalebuff-book-review-ctech.md | ingest |
+| 2027-01-02 | wiki/productivity/ai-ideation-trap-business-plans-not-businesses-strachan.md | ingest |
+| 2027-01-02 | wiki/productivity/ai-saves-workers-time-broader-productivity-gains-elusive-tmc.md | ingest |
+| 2027-01-02 | wiki/finance/oil-spikes-iran-strike-report-airlines-cruise-lines-fall-energy-gains-benzinga-dec31-2026.md | ingest |
+| 2027-01-02 | wiki/productivity/abandon-digital-overconsumption-multitasking-sleep-neglect-2027-habits-daranews.md | ingest |
+| 2027-01-02 | wiki/finance/us-stocks-stumble-end-2026-fourth-straight-loss-ai-worries-nvidia-reuters-dec31-2026.md | ingest |
+| 2027-01-02 | wiki/learning/big-tech-classroom-influence-natasha-singer-coding-kids-mpr-jan1-2027.md | ingest |
+| 2027-01-02 | wiki/technology/anthropic-audit-data-practices-vendor-ties-sift-privacy-incidents-reuters-jan1-2027.md | ingest |
+| 2027-01-02 | wiki/health/electrolyte-powders-unneeded-for-most-people-prevention-jan1-2027.md | ingest |
+| 2027-01-02 | wiki/health/childhood-adversity-genetic-risk-late-life-depression-symptoms-hrs.md | ingest |
+| 2027-01-02 | wiki/technology/fcc-approves-starcloud-88000-satellite-orbital-ai-data-center.md | ingest |
+| 2027-01-02 | wiki/technology/ibm-ucla-usc-california-quantum-fast-challenge-grant.md | ingest |
+| 2027-01-02 | wiki/finance/nvidia-9-times-forward-earnings-analyst-buy-share-lowest-since-2023-yahoo-jan1-2027.md | ingest |
+| 2027-01-02 | wiki/technology/plaud-ai-notetaker-aws-breach-recordings-accessed-engadget-jan1-2027.md | ingest |
+| 2027-01-02 | wiki/finance/snowflake-vs-microsoft-45-percent-growth-457b-capex-depreciation-247wallst-jan1-2027.md | ingest |
+| 2027-01-02 | wiki/learning/alpha-school-london-branch-guardian-ai-guides-scale-doubts-jan1-2027.md | ingest |
+| 2027-01-02 | wiki/health/diet-quality-versus-food-processing-level-study.md (same Harvard study, 203,275 adults, EHJ, Sun/Wang quotes already covered; no new info) | ingest-dupe |
+| 2027-01-02 | wiki/technology/google-gemini-4-code-theft-weights-unanswered-publisher-lawsuit-riverfront-times-jan2-2027.md | ingest |
+| 2027-01-02 | daily-update/2027-01/2027-01-02-8.md | newsletter |
