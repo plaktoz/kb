@@ -121,7 +121,12 @@ class Policy:
                 raise Unknown("backtick")
             if c == "$" and s.startswith("$(", i):
                 if s.startswith("$((", i):
-                    raise Unknown("arithmetic")
+                    end = s.find("))", i + 3)
+                    if end == -1 or not re.fullmatch(r"[\w\s+\-*/%()]*", s[i + 3:end]):
+                        raise Unknown("arithmetic")
+                    out.append(OPAQUE)
+                    i = end + 2
+                    continue
                 inner, i = self.sanitize(s, i + 2, nested=True)
                 out.append(self.sub_value(inner))
                 continue
@@ -302,7 +307,7 @@ class Policy:
             raise Unknown("sed script writes a file or runs a command")
         if prog == "sed" and any(a.startswith("--in-place") or re.match(r"-[A-Za-z]*i", a) for a in args):
             self.sed_in_place(args)
-        if prog == "awk" and any(re.search(r"system\s*\(|getline|print[^|>]*[>|]", a) for a in args):
+        if prog == "awk" and any(re.search(r"system\s*\(|getline|\bprintf?\b[^;}]*?(?<![<>=!])>|\bprintf?\b[^;}]*?\|", a) for a in args):
             raise Unknown("awk script writes or runs a command")
 
     def sed_in_place(self, args):
@@ -412,6 +417,9 @@ class Policy:
                 raise Unknown(f"rm outside the scratch areas: {p}")
 
     def do_python3(self, args):
+        # -I, -B, -u and -E only change how the interpreter runs; -c, -m and - run code that is not a committed script
+        while args and args[0] in ("-I", "-B", "-u", "-E", "-s", "-S", "-O"):
+            args = args[1:]
         if not args:
             raise Unknown("python3 without a script")
         path = self.resolve(args[0])

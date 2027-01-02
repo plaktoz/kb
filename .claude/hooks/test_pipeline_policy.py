@@ -143,6 +143,21 @@ class BashAllowed(PolicyCase):
                        "for f in wiki/../kbm.log.md; do echo x > ${f%%*/}; done",
                        "for f in data/investments.md; do echo x > ${f#x}; done")
 
+    def test_arithmetic_and_awk_comparisons_are_read_only(self):
+        self.allowed('sed -n "$((L-2)),$((L+12))p" raw/a.md',
+                     "awk '/^URL: (a|b)/{p=1;n=0} p&&n<30{print substr($0,1,300); n++} n>=30{p=0}' raw/a.md | head -9",
+                     "awk '$1>=3 && $2<=5 {print $1}' raw/a.md")
+
+    def test_arithmetic_and_awk_cannot_hide_a_command_or_a_write(self):
+        self.no_answer("echo $((1 + $(rm -rf x)))", "echo $(( `id` ))", "echo $((a; rm -rf x))",
+                       "awk '{print $1 > \"wiki/x.md\"}' raw/a.md", "awk '{print | \"sh\"}' raw/a.md",
+                       "awk '{\"date\" | getline d}' raw/a.md")
+
+    def test_python_flags_before_a_committed_script_only(self):
+        self.allowed("python3 -I .claude/skills/kb-log-rebuild/scripts/kb_log.py week")
+        self.no_answer("python3 -I -c 'import os'", "python3 -I -m http.server", "python3 -I - <<'E'\nprint(1)\nE",
+                       "python3 -I evil.py")
+
     def test_sed_and_awk_that_only_print(self):
         self.allowed("sed -n '1,40p' .claude/skills/kb-x/SKILL.md", "sed -E 's/^a: //' wiki/technology/a.md | head -3",
                      "sed -n '/Step 4/,$p' raw/a.md | head -150", "awk '{print $1}' raw/a.md")
@@ -191,7 +206,7 @@ class BashNoAnswer(PolicyCase):
         self.no_answer("rm -rf wiki", "rm raw/a.md", "rm -rf raw/url", "rm -rf /", "rm -f ../x", "rm -rf .scratch/../wiki")
 
     def test_unreadable_shell_gets_no_answer(self):
-        self.no_answer("echo ${x:-$(rm -rf /)}", "echo $((1+1))", "cat <<EOF\n$(rm -rf x)\nEOF", "echo 'unterminated",
+        self.no_answer("echo ${x:-$(rm -rf /)}", "cat <<EOF\n$(rm -rf x)\nEOF", "echo 'unterminated",
                        "cat <<EOF\nnever closed", "ls >", "(cd x; ls)", "ls & curl x", "eval ls", "source x", "exec ls")
 
 
