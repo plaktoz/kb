@@ -25,6 +25,10 @@ python3 .claude/skills/kb-log-rebuild/scripts/kb_log.py rows --activity ingest -
 
 Use it only when the newsletter is a follow-up digest for the same day. Do not write inline Python or a script in `.scratch/` to do this comparison.
 
+To count today's ingests, or see how many there are per activity, add `--count` to the same command. It prints `{"total": N, "by_activity": {...}}`. With `--not-linked-in` it counts only the notes no digest links. Do not count rows with inline Python (`python3 -c`), which is refused when the skill runs unattended.
+
+If the count of notes not yet linked is 0, every ingest is already covered by an earlier digest. Do not write a new digest; report that and stop.
+
 If the list is empty, create the output file with this content and stop:
 
 ```
