@@ -88,6 +88,8 @@ phase('Search')
 
 const holdingsList = discovery.holdings.map(h => `${h.ticker} (${h.name}, ${h.category})`).join(', ')
 
+const TOOL_RULES = "Tool rules: this may run unattended, where a refused call cannot be approved. Never write inline Python (python3 - and python3 -c are refused) and never write to /tmp; scratch files go under .scratch/. When a search result is too large and was saved to a file, list its results with python3 .claude/skills/kb-newsagent-parallel/scripts/tool_result.py urls FILE (or slice FILE START LENGTH), or read it with the Read tool or grep -n. If a call is refused, do not retry it another way."
+
 const results = await parallel(
   CATEGORIES.map(cat => () => {
     const task =
@@ -96,7 +98,7 @@ const results = await parallel(
         : `Category: ${cat.key}. Find exactly ${cat.count} distinct, high-quality, breaking/trending articles from the last 24–48 hours using queries like: "${HINTS[cat.key] ?? `${cat.key} news today`}".`
 
     return agent(
-      `You are a news search agent working on ONE category of a larger news-aggregation run.\n\n${task}\n\nRead ${RULES_PATH} and follow it for search, URL filters, dedup, the viability check and the section format. Put only the bullets in section_body; the coordinator adds the heading.\n\nReturn {heading, section_body, found, requested} — heading is exactly "${cat.heading}", requested is ${cat.count}, found is how many articles you actually included.`,
+      `You are a news search agent working on ONE category of a larger news-aggregation run.\n\n${task}\n\n${TOOL_RULES}\n\nRead ${RULES_PATH} and follow it for search, URL filters, dedup, the viability check and the section format. Put only the bullets in section_body; the coordinator adds the heading.\n\nReturn {heading, section_body, found, requested} — heading is exactly "${cat.heading}", requested is ${cat.count}, found is how many articles you actually included.`,
       { label: `search-${cat.key}`, phase: 'Search', schema: CATEGORY_SCHEMA }
     )
   })

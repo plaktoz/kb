@@ -295,7 +295,7 @@ log(`Found ${files.length} file(s) to ingest from ${sourceDir}. Running ${batche
 const skillContent = SKILL_CONTENT
 const catContent = CATEGORIES_CONTENT
 
-const toolRules = "Tool rules: this may run unattended, where a refused call cannot be approved. Write and change vault files with the Write and Edit tools, not shell redirects or inline Python (python3 - and python3 -c are refused). Put scratch or staging files under .scratch/, never /tmp. Run only committed scripts under .claude/skills/*/scripts/ for logic, and read-only shell commands to inspect files. When a tool result is too large and was saved to a file, read it with the Read tool (offset and limit select a slice) or grep -n to find the line, not a Python script. If a call is refused, do not retry it another way; use the Write or Edit tool for the file."
+const toolRules = "Tool rules: this may run unattended, where a refused call cannot be approved. Write and change vault files with the Write and Edit tools, not shell redirects or inline Python (python3 - and python3 -c are refused). Put scratch or staging files under .scratch/, never /tmp. Run only committed scripts under .claude/skills/*/scripts/ for logic, and read-only shell commands to inspect files. When a tool result is too large and was saved to a file, list its results with python3 .claude/skills/kb-newsagent-parallel/scripts/tool_result.py urls FILE (or slice FILE START LENGTH), or read it with the Read tool or grep -n. Never write inline Python for this. If a call is refused, do not retry it another way; use the Write or Edit tool for the file."
 
 const moveInstruction = stragglerMode
   ? '- Files are already in raw/processed/ — do NOT move them. Just write the wiki note.'
