@@ -453,7 +453,7 @@ class Policy:
             if not set(rest) <= {"--show-current", "-a", "-r", "-v", "-vv", "--list"}:
                 raise Unknown("git branch changes branches")
         elif sub in ("checkout", "switch"):
-            names = [a for a in rest if a not in ("-b", "-c")]
+            names = [a for a in rest if a not in ("-b", "-c", "-q", "--quiet")]
             if not 1 <= len(names) <= 2 or not all(n == "main" or n == "origin/main" or BRANCH.match(n) for n in names):
                 raise Unknown("checkout target not in the policy")
         elif sub == "mv":
