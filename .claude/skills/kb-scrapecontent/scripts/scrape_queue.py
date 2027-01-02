@@ -25,6 +25,10 @@ reason other than a dead link. The block expires BLOCK_DAYS after the last failu
 domain is never scraped again and so can never log the success that would clear it. Manual rows in
 data/blocked-domains.md are never rewritten.
 
+Test runs: KB_MAX_URLS=N makes discover probe only the first N unscraped URLs, so a whole pipeline run
+exercises every stage on a small input and costs a fraction of a full run. The URL files are still
+archived by finalize, so the rest of that day's URLs are dropped; never set it for a real daily run.
+
 Run from the vault root. Standard library only.
 """
 import hashlib
@@ -468,13 +472,25 @@ def seen(root, urls):
     return out
 
 
+def cap_urls(urls):
+    """Keep the first KB_MAX_URLS URLs when that variable is a positive integer; otherwise keep all of them."""
+    raw = os.environ.get("KB_MAX_URLS", "").strip()
+    if not raw:
+        return urls
+    if not raw.isdigit() or int(raw) < 1:
+        sys.exit(f"KB_MAX_URLS must be a positive integer, got {raw!r}")
+    if len(urls) > int(raw):
+        log.warning("KB_MAX_URLS=%s: probing %d of %d URL(s); the others are dropped", raw, int(raw), len(urls))
+    return urls[:int(raw)]
+
+
 def discover(root, outdir):
     source_files, urls = pending_urls(root)
     log.info("discover: %d pending URL file(s) in raw/url/ hold %d URL(s)", len(source_files), len(urls))
     for f in source_files:
         log.debug("pending URL file: %s", f)
     seen = scraped_urls(root)
-    fresh = [u for u in urls if canon(u) not in seen]
+    fresh = cap_urls([u for u in urls if canon(u) not in seen])
     log.info("discover: %d already scraped, %d to probe", len(urls) - len(fresh), len(fresh))
     probes = probe_all(fresh, outdir)
     return {
