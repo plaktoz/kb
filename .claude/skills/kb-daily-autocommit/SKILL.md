@@ -39,7 +39,7 @@ Note the branch name and `START` for use in later steps. The branch starts from 
 Invoke the `/kb-daily` skill and execute it. On Sundays it also runs `/kb-compound` and `/kb-weekly-newsletter` as its Step 5.
 
 Collect the end-of-run summary produced by that pipeline. You will need these counts:
-- Number of wiki notes ingested
+- Number of wiki notes ingested (count today's rows with `python3 .claude/skills/kb-log-rebuild/scripts/kb_log.py rows --since YYYY-MM-DD --count`; do not write inline Python)
 - Number of articles scraped
 - Newsletter filename (if saved)
 - On Sundays: number of topic files updated and the weekly newsletter filename (if saved)

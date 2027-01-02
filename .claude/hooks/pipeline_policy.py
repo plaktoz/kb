@@ -191,8 +191,29 @@ class Policy:
     def expand(self, token):
         if token.startswith("~"):
             token = os.path.expanduser(token)
+        token = re.sub(r"\$\{(\w+)([#%]{1,2})([^}]*)\}", lambda m: self.trim(m[1], m[2], m[3]), token)
         token = re.sub(r"\$(?:(\w+)|\{(\w+)\})", lambda m: self.vars.get(m[1] or m[2], OPAQUE), token)
         return token.replace("$", OPAQUE)
+
+    def trim(self, name, op, pattern):
+        """${var#pat} and ${var%pat}: remove a shortest (#, %) or longest (##, %%) prefix or suffix. Only a loop
+        value with a known word list is trimmed; the result must still be a value the policy can check."""
+        value = self.vars.get(name, OPAQUE)
+        if value == OPAQUE or not value.startswith(LOOP) or OPAQUE in pattern or "$" in pattern:
+            return OPAQUE
+        words = value[len(LOOP):].split("\n")
+        glob = lambda p: re.escape(p).replace(r"\*", ".*").replace(r"\?", ".")
+        out = []
+        for w in words:
+            if op[0] == "#":
+                rx = "^" + glob(pattern)
+                k = range(len(w) + 1) if op == "#" else range(len(w), -1, -1)
+                cut = next((w[i:] for i in k if re.fullmatch(glob(pattern), w[:i])), w)
+            else:
+                k = range(len(w) + 1) if op == "%" else range(len(w), -1, -1)
+                cut = next((w[:len(w) - i] for i in k if re.fullmatch(glob(pattern), w[len(w) - i:])), w)
+            out.append(cut)
+        return LOOP + "\n".join(out)
 
     # ---- deciding ----------------------------------------------------------------------------
     def check(self, command):
