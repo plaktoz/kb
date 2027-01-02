@@ -305,12 +305,21 @@ class Policy:
 
     def read_only(self, prog, args):
         self.no_secret(args)
-        banned = {"find": {"-delete", "-exec", "-execdir", "-ok", "-okdir", "-fprint", "-fprintf", "-fls"},
+        banned = {"find": {"-delete", "-execdir", "-ok", "-okdir", "-fprint", "-fprintf", "-fls"},
                   "sort": {"-o", "--output"}, "date": {"-s", "--set"}}.get(prog, set())
         if banned & set(args) or (prog == "sort" and any(a.startswith("-o") for a in args)):
             raise Unknown(f"{prog} flag writes")
         if prog == "sed" and any(re.search(r"(?:^|[;{}\s\d,$/])[we]\b", script) for script in self.sed_scripts(args)):
             raise Unknown("sed script writes a file or runs a command")
+        if prog == "find" and "-exec" in args:
+            # -exec runs another program on each match; only a read-only program is allowed, and its name must be literal
+            i = args.index("-exec")
+            runner = args[i + 1] if i + 1 < len(args) else ""
+            if runner not in ("grep", "egrep", "wc", "head", "tail", "cat", "file", "stat", "basename", "sed", "awk") \
+                    or (runner in ("sed", "awk")) and not args[i + 1:]:
+                raise Unknown("find -exec runs a program that can write")
+            if runner == "sed" and any(a.startswith("-i") or a == "--in-place" for a in args[i + 1:]):
+                raise Unknown("find -exec sed -i writes files")
         if prog == "sed" and any(a.startswith("--in-place") or re.match(r"-[A-Za-z]*i", a) for a in args):
             self.sed_in_place(args)
         if prog == "awk" and any(re.search(r"system\s*\(|getline|\bprintf?\b[^;}]*?(?<![<>=!])>|\bprintf?\b[^;}]*?\|", a) for a in args):
