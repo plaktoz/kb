@@ -32,6 +32,7 @@ WRITE_DIRS = ("wiki", "topics", "daily-update", "weekly-update", "research", "ca
               "raw", "youtube-transcript", ".scratch")
 WRITE_FILES = ("librarian-report.md", "librarian-followup.md", "glossary.md")
 RM_DIRS = (".scratch", "raw/url")
+ARCHIVE = re.compile(r"^raw/(?:processed|archived)/")
 NOT_ADDABLE = ("data/investments.md", "skills-lock.json", ".obsidian", ".git", ".claude", ".env")
 NOTIFY = "~/.claude/channels/telegram/notify.sh"
 
@@ -87,6 +88,8 @@ class Policy:
         rel = self.rel(path)
         if rel is None:
             return self.in_temp(path)
+        if ARCHIVE.match(rel) and os.path.lexists(path):
+            return False  # an archived source is never rewritten; a new file may still be moved in
         return rel in WRITE_FILES or any(rel.startswith(d + "/") for d in WRITE_DIRS)
 
     def write_target(self, text):
@@ -363,6 +366,11 @@ class Policy:
             raise Unknown("xargs runs a program that can write")
         self.read_only(rest[0], rest[1:])
 
+    def read_from_scratch(self, name):
+        rel = self.rel(self.resolve(name))
+        if rel is None or not rel.startswith(".scratch/"):
+            raise Unknown(f"file read by the command is not under .scratch/: {name}")
+
     def do_cd(self, args):
         if len(args) != 1:
             raise Unknown("cd needs one directory")
@@ -462,7 +470,10 @@ class Policy:
         elif sub == "commit":
             i = 0
             while i < len(rest):
-                if rest[i] == "-m" and i + 1 < len(rest):
+                if rest[i] in ("-m", "-F", "--file") and i + 1 < len(rest):
+                    if rest[i] in ("-F", "--file"):
+                        # a message file is read, so it must be one the run itself wrote under .scratch/
+                        self.read_from_scratch(rest[i + 1])
                     i += 2
                 elif rest[i] in ("-q", "--quiet"):
                     i += 1

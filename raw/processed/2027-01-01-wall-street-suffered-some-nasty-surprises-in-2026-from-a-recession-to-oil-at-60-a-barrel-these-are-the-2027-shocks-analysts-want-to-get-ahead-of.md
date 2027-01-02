@@ -1,5 +1,5 @@
 ---
-source_url: https://finance.yahoo.com/economy/articles/wall-street-suffered-nasty-surprises-080000502.html
+source_url: https://fortune.com/2027/01/01/wall-street-2027-surprise-predictions-oil-recession-fed/
 author: Eleanor Pringle
 date: 2027-01-01
 ---

@@ -158,6 +158,21 @@ class BashAllowed(PolicyCase):
         self.no_answer("python3 -I -c 'import os'", "python3 -I -m http.server", "python3 -I - <<'E'\nprint(1)\nE",
                        "python3 -I evil.py")
 
+    def test_an_existing_archive_file_is_never_rewritten(self):
+        Path(self.root, "raw/processed/old.md").write_text("original")
+        Path(self.root, "raw/a.md").write_text("new")
+        self.assertIsNone(self.write("raw/processed/old.md"))
+        self.assertIsNone(self.write("raw/processed/old.md", "Edit"))
+        self.no_answer("echo x > raw/processed/old.md", "echo x >> raw/processed/old.md", "mv raw/a.md raw/processed/old.md",
+                       "sed -i 's/a/b/' raw/processed/old.md", "cp raw/a.md raw/processed/old.md")
+        self.assertEqual(self.write("raw/processed/new.md"), "allow")
+        self.allowed("mv raw/a.md raw/processed/new.md", "echo x > raw/processed/new.md")
+
+    def test_commit_message_file_must_be_under_scratch(self):
+        self.allowed("git commit -q -F .scratch/commit-msg.txt", "git commit -F .scratch/x.txt -q")
+        self.no_answer("git commit -F /etc/passwd", "git commit -F ~/.ssh/config", "git commit -F ../x.txt",
+                       "git commit -F wiki/a.md")
+
     def test_sed_and_awk_that_only_print(self):
         self.allowed("sed -n '1,40p' .claude/skills/kb-x/SKILL.md", "sed -E 's/^a: //' wiki/technology/a.md | head -3",
                      "sed -n '/Step 4/,$p' raw/a.md | head -150", "awk '{print $1}' raw/a.md")
