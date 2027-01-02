@@ -173,6 +173,12 @@ class BashAllowed(PolicyCase):
         self.no_answer("git commit -F /etc/passwd", "git commit -F ~/.ssh/config", "git commit -F ../x.txt",
                        "git commit -F wiki/a.md")
 
+    def test_push_accepts_quiet_and_upstream_flags(self):
+        self.allowed("git push -q -u origin daily/2027-01-02-1106", "git push --quiet --set-upstream origin fix/x",
+                     "git push -u origin feat/a", "git push -q -u origin daily/x 2>&1 | tail -2")
+        self.no_answer("git push -q origin main", "git push -q -u origin HEAD:main", "git push -q -u upstream daily/x",
+                       "git push -q -u origin daily/x extra")
+
     def test_sed_and_awk_that_only_print(self):
         self.allowed("sed -n '1,40p' .claude/skills/kb-x/SKILL.md", "sed -E 's/^a: //' wiki/technology/a.md | head -3",
                      "sed -n '/Step 4/,$p' raw/a.md | head -150", "awk '{print $1}' raw/a.md")
