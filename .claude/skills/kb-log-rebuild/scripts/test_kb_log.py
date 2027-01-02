@@ -92,6 +92,18 @@ class VaultTest(unittest.TestCase):
         out = json.loads(self.cli("rows", "--since", "2026-10-06", "--count").stdout)
         self.assertEqual(out, {"total": 2, "by_activity": {"ingest": 1, "scrape": 1}})
 
+    def test_rows_not_linked_in_digests(self):
+        self.write_log("| 2026-10-05 | wiki/finance/a.md | ingest |\n| 2026-10-05 | wiki/finance/b.md | ingest |\n")
+        for name in ("a", "b"):
+            note = self.root / f"wiki/finance/{name}.md"
+            note.parent.mkdir(parents=True, exist_ok=True)
+            note.write_text("x")
+        d = self.root / "daily-update/2026-10"
+        d.mkdir(parents=True)
+        (d / "2026-10-05.md").write_text("see [a](../../wiki/finance/a.md)")
+        out = json.loads(self.cli("rows", "--activity", "ingest", "--not-linked-in", "daily-update/2026-10/*.md").stdout)
+        self.assertEqual([r["path"] for r in out], ["wiki/finance/b.md"])
+
     def test_rows_filter_by_date_range(self):
         got = kb_log.rows(self.root, ("ingest",), since="2026-10-02", until="2026-10-03")
         self.assertEqual([(r["date"], r["file"]) for r in got],

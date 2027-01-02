@@ -158,6 +158,18 @@ def rows(root, activities=None, since=None, until=None):
     return list(latest.values())
 
 
+def not_linked_in(root, rows_, pattern):
+    """Keep rows whose live wiki note no file matching PATTERN links to (e.g. today's digests, so a
+    newsletter can cover only notes it does not already cover)."""
+    linked = set()
+    for digest in sorted(root.glob(pattern)):
+        for target in re.findall(r"wiki/[^)\s]+\.md", digest.read_text(errors="replace")):
+            linked.add(target)
+    out = [r for r in rows_ if r["path"] and r["path"] not in linked]
+    log.info("not-linked-in %s: %d of %d row(s) not yet linked", pattern, len(out), len(rows_))
+    return out
+
+
 def week(day):
     year, number, weekday = day.isocalendar()
     monday = day - timedelta(days=weekday - 1)
@@ -236,10 +248,14 @@ def main(argv):
     elif cmd == "rows":
         count = "--count" in args
         args = [a for a in args if a != "--count"]
+        digests = _flag(args, "--not-linked-in")
+        args = [a for a in args if a not in ("--not-linked-in", digests)] if digests else args
         activity = _flag(args, "--activity")
         since, until = _flag(args, "--since"), _flag(args, "--until")
         out = rows(root, _activities(activity.split(",")) if activity else None,
                    since and _iso(since, "--since"), until and _iso(until, "--until"))
+        if digests:
+            out = not_linked_in(root, out, digests)
         if count:
             by = {}
             for r in out:

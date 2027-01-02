@@ -88,7 +88,7 @@ phase('Search')
 
 const holdingsList = discovery.holdings.map(h => `${h.ticker} (${h.name}, ${h.category})`).join(', ')
 
-const TOOL_RULES = "Tool rules: this may run unattended, where a refused call cannot be approved. Never write inline Python (python3 - and python3 -c are refused) and never write to /tmp; scratch files go under .scratch/. When a search result is too large and was saved to a file, list its results with python3 .claude/skills/kb-newsagent-parallel/scripts/tool_result.py urls FILE (or slice FILE START LENGTH), or read it with the Read tool or grep -n. If a call is refused, do not retry it another way."
+const TOOL_RULES = "Tool rules: this may run unattended, where a refused call cannot be approved. Search only with the mcp__tavily and mcp__serper-search tools. Never fetch search pages with curl or WebFetch, and never write inline Python (python3 - and python3 -c are refused) or to /tmp; scratch files go under .scratch/. When a search result is too large and was saved to a file, list its results with python3 .claude/skills/kb-newsagent-parallel/scripts/tool_result.py urls FILE (or slice FILE START LENGTH), or read it with the Read tool or grep -n. If a call is refused, do not retry it another way."
 
 const results = await parallel(
   CATEGORIES.map(cat => () => {
