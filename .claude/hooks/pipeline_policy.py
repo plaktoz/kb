@@ -39,17 +39,16 @@ OPAQUE = "\x01"  # a value the policy cannot know, such as the output of a comma
 SKILL_SCRIPT = re.compile(r"^\.claude/skills/kb-[a-z0-9-]+/scripts/[A-Za-z0-9_]+\.py$")
 BRANCH = re.compile(r"^(?:daily|issue|fix|feat|chore)/[A-Za-z0-9._-]+$")
 SECRET = re.compile(r"(?:^|/)\.env(?:$|\.)|\.ssh|\.aws|\.gnupg|\.netrc|id_rsa|credentials|\.claude/channels|\.claude\.json")
-DENY = re.compile(r"(?:^|[;&|\n(`]|\$\()\s*git\s+(?:push\b[^;&|\n]*?(?:--force|\s-f\b|\s\+\S)|reset\s+--hard|clean\b)")
 HEREDOC = re.compile(r"<<(?P<dash>-?)[ \t]*(?P<q>['\"]?)(?P<tag>[A-Za-z_][A-Za-z0-9_]*)(?P=q)")
 DATE_SUB = re.compile(r"date(?:\s+['\"]?\+[%\w:. -]*['\"]?)?")
 NULL_REDIRECT = re.compile(r"\d?>&\d|&>>?\s*/dev/null|\d?>>?\s*/dev/null")
 ASSIGN = re.compile(r"^[A-Za-z_]\w*=")
-KEYWORDS = {"do", "then", "else", "elif", "fi", "done", "while", "until", "if", "!"}
+KEYWORDS = {"do", "then", "else", "elif", "fi", "done", "while", "until", "if", "!", "{", "}"}
 READ_ONLY = {"ls", "cat", "head", "tail", "wc", "grep", "egrep", "rg", "sort", "uniq", "cut", "tr", "echo",
              "printf", "date", "pwd", "true", "false", "test", "[", "[[", "basename", "dirname", "stat",
              "diff", "jq", "file", "realpath", "which", "sleep", "find", "sed", "awk"}
 GIT_READ = {"status", "diff", "log", "show", "rev-parse", "symbolic-ref", "ls-files", "describe", "blame",
-            "cat-file", "shortlog", "fetch"}
+            "cat-file", "shortlog", "fetch", "check-ignore"}
 GH_ALLOWED = {"pr": {"create", "view", "list", "checks", "diff", "status", "merge", "comment"},
               "issue": {"list", "view", "comment", "close"}, "repo": {"view"}, "label": {"list"},
               "auth": {"status"}}
@@ -190,8 +189,6 @@ class Policy:
 
     # ---- deciding ----------------------------------------------------------------------------
     def check(self, command):
-        if DENY.search(command):
-            raise Deny("force-push, hard reset and clean are not part of the pipeline")
         text, _ = self.sanitize(command)
         self.run(text)
 
@@ -234,7 +231,7 @@ class Policy:
                 i += 2
             elif t in ("<<", "<<<"):
                 i += 2
-            elif set(t) <= set("();<>|&"):
+            elif t and set(t) <= set("();<>|&"):
                 raise Unknown(f"shell syntax {t!r}")
             else:
                 args.append(t)
@@ -271,19 +268,39 @@ class Policy:
                   "sort": {"-o", "--output"}, "date": {"-s", "--set"}}.get(prog, set())
         if banned & set(args) or (prog == "sort" and any(a.startswith("-o") for a in args)):
             raise Unknown(f"{prog} flag writes")
-        if prog == "sed" and any(a.startswith("--in-place") or re.match(r"-[A-Za-z]*i", a) for a in args):
-            raise Unknown("sed -i writes files")
         if prog == "sed" and any(re.search(r"(?:^|[;{}\s\d,$/])[we]\b", a) for a in args if not a.startswith("-")):
             raise Unknown("sed script writes a file or runs a command")
+        if prog == "sed" and any(a.startswith("--in-place") or re.match(r"-[A-Za-z]*i", a) for a in args):
+            self.sed_in_place(args)
         if prog == "awk" and any(re.search(r"system\s*\(|getline|print[^|>]*[>|]", a) for a in args):
             raise Unknown("awk script writes or runs a command")
+
+    def sed_in_place(self, args):
+        """sed -i edits its files, so each one must be a pipeline output, like any other write."""
+        files, script_given, i = [], False, 0
+        while i < len(args):
+            a = args[i]
+            if a in ("-f", "--file"):
+                raise Unknown("sed script read from a file")
+            if a in ("-e", "--expression"):
+                script_given, i = True, i + 2
+            elif a.startswith("-") and a != "-":
+                i += 2 if re.fullmatch(r"-[A-Za-z]*i", a) and i + 1 < len(args) and args[i + 1] == "" else 1
+            else:
+                files.append(a)
+                i += 1
+        files = files if script_given else files[1:]
+        if not files:
+            raise Unknown("sed -i without a file")
+        for f in files:
+            self.write_target(f)
 
     def do_cd(self, args):
         if len(args) != 1:
             raise Unknown("cd needs one directory")
         path = self.resolve(args[0])
-        if self.rel(path) is None and not self.in_temp(path):
-            raise Unknown("cd outside the repo")
+        if SECRET.search(path + "/"):
+            raise Unknown("cd into a secret folder")
         self.cwd = path
 
     def paths(self, args, flags):
@@ -347,6 +364,9 @@ class Policy:
         if not args:
             raise Unknown("git without a command")
         sub, rest = args[0], args[1:]
+        if (sub == "push" and any(a in ("-f",) or a.startswith(("--force", "+")) for a in rest)) \
+                or (sub == "reset" and "--hard" in rest) or sub == "clean":
+            raise Deny("force-push, hard reset and clean are not part of the pipeline")
         if sub in GIT_READ:
             if any(a.startswith("--output") for a in rest):
                 raise Unknown("git writes a file")
@@ -357,6 +377,12 @@ class Policy:
             names = [a for a in rest if a not in ("-b", "-c")]
             if not 1 <= len(names) <= 2 or not all(n == "main" or n == "origin/main" or BRANCH.match(n) for n in names):
                 raise Unknown("checkout target not in the policy")
+        elif sub == "mv":
+            moved = self.paths(rest, {"-f", "-k"})
+            if len(moved) < 2:
+                raise Unknown("git mv needs a source and a destination")
+            for p in moved:
+                self.write_target(p)
         elif sub == "add":
             for p in self.paths(rest, set()):
                 rel = self.rel(self.resolve(p))

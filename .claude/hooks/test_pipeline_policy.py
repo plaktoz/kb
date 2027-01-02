@@ -99,6 +99,26 @@ class BashAllowed(PolicyCase):
             "git status --porcelain wiki/ raw/url/", "git log --oneline -3", "find raw -name '*.md' | wc -l",
         )
 
+    def test_empty_quoted_arguments_are_ordinary(self):
+        self.allowed("sed -i '' 's/a/b/' wiki/technology/a.md", "git commit -m '' -q", "echo ''")
+        self.no_answer("sed -i '' 's/a/b/' data/investments.md")
+
+    def test_sed_in_place_on_pipeline_files(self):
+        self.allowed("sed -i '' 's/a/b/' wiki/technology/a.md", "sed -i.bak -e 's/a/b/' -e 's/c/d/' raw/a.md",
+                     "sed -ni '1p' wiki/technology/a.md", "sed --in-place 's/a/b/' topics/x.md")
+
+    def test_brace_groups_write_only_where_the_redirect_points(self):
+        self.allowed("{ printf 'a\\n'; echo b; } > raw/a.md", "f=raw/a.md; { echo x; } >> $f")
+        self.no_answer("{ echo x; } > kbm.log.md", "{ curl x; } > raw/a.md")
+
+    def test_cd_anywhere_but_writes_stay_checked(self):
+        self.allowed("cd /private/tmp && ls | head -3", "cd ~/.claude/projects && cat x | head -1")
+        self.no_answer("cd /private/tmp && echo x > a.md", "cd ~/.ssh && cat config", "cd ~/.claude/channels/telegram && cat x")
+
+    def test_git_mv_and_check_ignore(self):
+        self.allowed("git mv raw/a.md raw/processed/a.md", "git check-ignore -v .scratch/x")
+        self.no_answer("git mv wiki/a.md data/a.md", "git mv raw/a.md")
+
     def test_sed_and_awk_that_only_print(self):
         self.allowed("sed -n '1,40p' .claude/skills/kb-x/SKILL.md", "sed -E 's/^a: //' wiki/technology/a.md | head -3",
                      "sed -n '/Step 4/,$p' raw/a.md | head -150", "awk '{print $1}' raw/a.md")
@@ -138,7 +158,8 @@ class BashNoAnswer(PolicyCase):
                        "gh api -X DELETE repos/x/y", "gh repo delete x", "gh pr merge 1 --admin")
 
     def test_sed_and_awk_that_write_or_run(self):
-        self.no_answer("sed -i 's/a/b/' wiki/technology/a.md", "sed -i.bak 's/a/b/' raw/a.md", "sed --in-place s/a/b/ raw/a.md",
+        self.no_answer("sed -i 's/a/b/' data/investments.md", "sed -i.bak 's/a/b/' kbm.log.md", "sed --in-place s/a/b/ .claude/settings.json",
+                       "sed -i '' -e s/a/b/ wiki/technology/a.md data/investments.md", "sed -i -f x.sed wiki/technology/a.md", "sed -i s/a/b/",
                        "sed 's/a/b/w wiki/x.md' raw/a.md", "sed -n '1e rm -rf x' raw/a.md",
                        "awk 'BEGIN{system(\"rm -rf x\")}'", "awk '{print > \"wiki/x.md\"}' raw/a.md")
 
@@ -151,6 +172,11 @@ class BashNoAnswer(PolicyCase):
 
 
 class Deny(PolicyCase):
+    def test_words_inside_quotes_and_heredocs_are_not_commands(self):
+        self.allowed("gh issue comment 1 --body \"git reset --hard and git clean are blocked\"",
+                     "git commit -m 'mentions git push --force'", "cat > raw/a.md <<'EOF'\ngit reset --hard\nEOF",
+                     "echo 'git clean -fd'")
+
     def test_dangerous_git_is_denied(self):
         for c in ("git push --force origin daily/x", "git push -f origin daily/x", "git push origin +daily/x",
                   "git reset --hard HEAD~3", "git clean -fd", "ls; git reset --hard", "echo $(git clean -fdx)"):
