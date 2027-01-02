@@ -60,5 +60,18 @@
   ],
   "enabledPlugins": {
     "pstack@pstack-claude": true
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit|Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/pipeline_policy.py"
+          }
+        ]
+      }
+    ]
   }
 }
