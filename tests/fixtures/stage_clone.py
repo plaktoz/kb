@@ -3,7 +3,8 @@
 
   stage_clone.py FIXTURE STAGE DEST
 
-STAGE is scrape or ingest. The clone gets the repo's committed tree (git archive of HEAD), so the scripts and
+STAGE is scrape, ingest or newsletter. The newsletter stage needs the wiki, daily digests and activity log as they
+were at the fixture's source commit, so those are taken from that commit (git archive), not from the working tree. The clone gets the repo's committed tree (git archive of HEAD), so the scripts and
 skills are the committed ones, plus the fixture's inputs for that stage. The clone has no git remote, so it
 cannot push. Standard library only.
 """
@@ -18,7 +19,9 @@ REPO = Path(__file__).resolve().parents[2]
 STAGES = {
     "scrape": [("raw/url", "raw/url")],                                      # the URL list to scrape
     "ingest": [("raw", "raw")],                                              # the scraped articles to ingest
+    "newsletter": [],                                                        # wiki, digests and log come from the commit
 }
+COMMIT_PATHS = {"newsletter": ["wiki", "daily-update", "kbm.log.md"]}
 
 
 def build(fixture, stage, dest):
@@ -38,6 +41,11 @@ def build(fixture, stage, dest):
     for d in ("raw/url", "raw/processed", "raw/archived", "wiki", "daily-update", "topics"):
         (dest / d).mkdir(parents=True, exist_ok=True)
     (dest / "kbm.log.md").write_text("# KBM Activity Log\n\n| Date | File | Activity |\n")
+    if stage in COMMIT_PATHS:
+        commit = json.loads((fixture / "manifest.json").read_text())["source_commit"]
+        snap = subprocess.run(["git", "-C", str(REPO), "archive", commit, *COMMIT_PATHS[stage]],
+                              capture_output=True, check=True).stdout
+        subprocess.run(["tar", "-x", "-C", str(dest)], input=snap, check=True)
     for src, dst in STAGES[stage]:
         for f in (fixture / src).glob("*.md"):
             shutil.copy2(f, dest / dst / f.name)
