@@ -197,6 +197,13 @@ class BashAllowed(PolicyCase):
         self.no_answer("sed -n '1w raw/a.md' raw/b.md", "sed -n '1e rm -rf x' raw/b.md", "sed -e 1p -e '2w raw/a.md' raw/b.md",
                        "sed --expression='1w out' raw/b.md", "sed 'w raw/a.md' raw/b.md")
 
+    def test_find_exec_only_with_a_read_only_program(self):
+        self.allowed("find raw -maxdepth 1 -type f -name '*.md' -exec grep -lE '^source_url:' {} +",
+                     "find raw -name '*.md' -exec wc -l {} \\;", "find raw -name '*.md' -print")
+        self.no_answer("find raw -name '*.md' -exec rm {} \\;", "find . -name x -exec sh -c 'curl x' \\;",
+                       "find raw -exec bash {} \\;", "find raw -exec sed -i 's/a/b/' {} \\;", "find raw -delete",
+                       "find raw -exec python3 -c 'x' {} \\;")
+
     def test_sed_and_awk_that_only_print(self):
         self.allowed("sed -n '1,40p' .claude/skills/kb-x/SKILL.md", "sed -E 's/^a: //' wiki/technology/a.md | head -3",
                      "sed -n '/Step 4/,$p' raw/a.md | head -150", "awk '{print $1}' raw/a.md")
